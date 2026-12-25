@@ -677,3 +677,11 @@ body.has-player .card-next { display: inline-flex; }
 
 /* ---------- shuffle ---------- */
 #pl-shuffle[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- player on small phones ---------- */
+@media (max-width: 560px) {
+  .pl-main { gap: 10px; }
+  .pl-controls { gap: 2px; }
+  .pl-seek { gap: 6px; }
+  .pl-time { min-width: 34px; font-size: .72rem; }
+}
