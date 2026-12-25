@@ -285,6 +285,17 @@
   }
 
 var FULL = [
+    { surah: 'التوبة', number: 9, kind: 'surah', seconds: 3254, file: 'audio/s009-1-129.mp3' },
+    { surah: 'الحج', number: 22, kind: 'surah', seconds: 1508, file: 'audio/s022-1-78.mp3' },
+    { surah: 'المؤمنون', number: 23, kind: 'surah', seconds: 1432, file: 'audio/s023-1-118.mp3' },
+    { surah: 'النور', number: 24, kind: 'surah', seconds: 1665, file: 'audio/s024-1-64.mp3' },
+    { surah: 'الفرقان', number: 25, kind: 'surah', seconds: 1207, file: 'audio/s025-1-77.mp3' },
+    { surah: 'الأحزاب', number: 33, kind: 'surah', seconds: 1031, file: 'audio/s033-1-73.mp3' },
+    { surah: 'فاطر', number: 35, kind: 'surah', seconds: 1053, file: 'audio/s035-1-45.mp3' },
+    { surah: 'يس', number: 36, kind: 'surah', seconds: 970, file: 'audio/s036-1-83.mp3' },
+    { surah: 'غافر', number: 40, kind: 'surah', seconds: 1707, file: 'audio/s040-1-85.mp3' },
+    { surah: 'ق', number: 50, kind: 'surah', seconds: 680, file: 'audio/s050-1-45.mp3' },
+    { surah: 'الذاريات', number: 51, kind: 'surah', seconds: 547, file: 'audio/s051-1-60.mp3' },
     { surah: 'الرحمن', number: 55, kind: 'surah', seconds: 753, file: 'audio/s055-1-78.mp3' },
     { surah: 'الصف', number: 61, kind: 'surah', seconds: 308, file: 'audio/s061-1-14.mp3' },
     { surah: 'نوح', number: 71, kind: 'surah', seconds: 294, file: 'audio/s071-1-28.mp3' },
