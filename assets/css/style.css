@@ -442,6 +442,19 @@ section[id] { scroll-margin-top: calc(var(--head-h) + 10px); }
 .card-dl svg { width: 15px; height: 15px; }
 .card-dl:hover { color: var(--ink); border-color: var(--line-strong); background: var(--bg-alt); }
 
+.card-actions { display: flex; align-items: center; gap: 2px; }
+.card-next {
+  display: none;
+  align-items: center; gap: 6px;
+  font-size: .82rem; color: var(--muted); font-family: inherit;
+  background: none; border: 1px solid transparent;
+  padding: 5px 10px; border-radius: 999px; cursor: pointer;
+}
+body.has-player .card-next { display: inline-flex; }
+.card-next svg { width: 15px; height: 15px; }
+.card-next:hover { color: var(--ink); border-color: var(--line-strong); background: var(--bg-alt); }
+.card-next.is-queued { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
 .card-play {
   flex: none; width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer;
