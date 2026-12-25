@@ -288,6 +288,7 @@ var FULL = [
     { surah: 'نوح', number: 71, kind: 'surah', seconds: 294, file: 'audio/s071-1-28.mp3' },
     { surah: 'القيامة', number: 75, kind: 'surah', seconds: 252, file: 'audio/s075-1-40.mp3' },
     { surah: 'الانفطار', number: 82, kind: 'surah', seconds: 117, file: 'audio/s082-1-19.mp3' },
+    { surah: 'البروج', number: 85, kind: 'surah', seconds: 243, file: 'audio/s085-1-22.mp3' },
   ];
 
     // البلايستات: كل بلايست له اسم وعنوان، وإما قائمة تلاوات أو رسالة «قريبًا».
