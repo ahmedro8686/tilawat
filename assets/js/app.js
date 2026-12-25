@@ -307,7 +307,10 @@
     paint();
   });
 
-  audio.addEventListener('play', paint);
+  audio.addEventListener('play', function () {
+    plStatus.textContent = '';
+    paint();
+  });
   audio.addEventListener('pause', paint);
   audio.addEventListener('ended', function () { step(1); });
   audio.addEventListener('error', function () {
