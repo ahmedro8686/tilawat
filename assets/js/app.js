@@ -82,6 +82,7 @@
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 87, to: 94, seconds: 156, file: 'audio/anbiya-87-94.mp3' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 94, to: 112, seconds: 371, file: 'audio/anbiya-94-112.mp3' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 95, to: 104, seconds: 225, file: 'audio/anbiya-95-104.mp3' },
+    { surah: 'الحج', number: 22, kind: 'range', from: 5, to: 13, seconds: 241, file: 'audio/rec-001.m4a' },
     { surah: 'المؤمنون', number: 23, kind: 'verse', from: 23, seconds: 502, file: 'audio/rec-087.m4a' },
     { surah: 'المؤمنون', number: 23, kind: 'range', from: 97, to: 111, seconds: 281, file: 'audio/muminun-97-111.mp3' },
     { surah: 'المؤمنون', number: 23, kind: 'surah', seconds: 395, file: 'audio/rec-008.m4a' },
@@ -169,7 +170,6 @@
     { surah: 'الحاقة', number: 69, kind: 'range', from: 25, to: 43, seconds: 130, file: 'audio/haqqah-a.mp3' },
     { surah: 'نوح', number: 71, kind: 'range', from: 17, to: 28, seconds: 157, file: 'audio/nuh-zayed.mp3' },
     { surah: 'النبأ', number: 78, kind: 'verse', from: 31, seconds: 131, file: 'audio/rec-071.m4a' },
-    { title: 'تلاوة', kind: 'none', seconds: 241, file: 'audio/rec-001.m4a' },
   ];
 
   var ADHAN = [
