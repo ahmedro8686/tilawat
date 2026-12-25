@@ -285,7 +285,9 @@
   }
 
 var FULL = [
+    { surah: 'الأعراف', number: 7, kind: 'surah', seconds: 4160, file: 'audio/s007-1-206.mp3' },
     { surah: 'التوبة', number: 9, kind: 'surah', seconds: 3254, file: 'audio/s009-1-129.mp3' },
+    { surah: 'يونس', number: 10, kind: 'surah', seconds: 2006, file: 'audio/s010-1-109.mp3' },
     { surah: 'الحج', number: 22, kind: 'surah', seconds: 1508, file: 'audio/s022-1-78.mp3' },
     { surah: 'المؤمنون', number: 23, kind: 'surah', seconds: 1432, file: 'audio/s023-1-118.mp3' },
     { surah: 'النور', number: 24, kind: 'surah', seconds: 1665, file: 'audio/s024-1-64.mp3' },
