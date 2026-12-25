@@ -98,7 +98,7 @@
     { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, seconds: 308, file: 'audio/rec-038.m4a' },
     { surah: 'النمل', number: 27, kind: 'range', from: 87, to: 93, seconds: 158, file: 'audio/naml-87-93.mp3' },
     { surah: 'القصص', number: 28, kind: 'range', from: 30, to: 50, seconds: 493, file: 'audio/rec-003.m4a' },
-    { surah: 'القصص', number: 28, kind: 'surah', seconds: 256, file: 'audio/rec-046.m4a' },
+    { surah: 'القصص', number: 28, kind: 'range', from: 56, to: 68, seconds: 256, file: 'audio/rec-046.m4a' },
     { surah: 'العنكبوت', number: 29, kind: 'verse', from: 44, seconds: 581, file: 'audio/rec-036.m4a' },
     { surah: 'العنكبوت', number: 29, kind: 'surah', seconds: 256, file: 'audio/rec-024.m4a' },
     { surah: 'الروم', number: 30, kind: 'range', from: 41, to: 50, seconds: 220, file: 'audio/rum-41-50.mp3' },
