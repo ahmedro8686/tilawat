@@ -240,6 +240,7 @@
     { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 56, to: 59, seconds: 86, file: 'assets/video/v5.mp4', poster: 'assets/video/v5.jpg' },
     { video: true, surah: 'الأنبياء', number: 21, kind: 'range', from: 105, to: 112, seconds: 112, file: 'assets/video/v6.mp4', poster: 'assets/video/v6.jpg' },
     { video: true, surah: 'الكهف', number: 18, kind: 'range', from: 46, to: 49, seconds: 103, file: 'assets/video/v7.mp4', poster: 'assets/video/v7.jpg' },
+    { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 73, to: 74, seconds: 70, file: 'assets/video/v10.mp4', poster: 'assets/video/v10.jpg' },
     { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 53, to: 55, seconds: 76, file: 'assets/video/v8.mp4', poster: 'assets/video/v8.jpg' },
     { video: true, surah: 'يونس', number: 10, kind: 'verse', from: 25, seconds: 30, file: 'assets/video/v9.mp4', poster: 'assets/video/v9.jpg' },
     { video: true, surah: 'الحديد', number: 57, kind: 'range', from: 16, to: 17, seconds: 90, file: 'assets/video/v2.mp4', poster: 'assets/video/v2-black.jpg' },
