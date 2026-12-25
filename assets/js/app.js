@@ -53,6 +53,7 @@
     { surah: 'إبراهيم', number: 14, kind: 'verse', from: 13, seconds: 383, file: 'audio/rec-083.m4a' },
     { surah: 'إبراهيم', number: 14, kind: 'range', from: 28, to: 41, seconds: 331, file: 'audio/ibrahim-28-41.mp3' },
     { surah: 'إبراهيم', number: 14, kind: 'range', from: 32, to: 52, seconds: 501, file: 'audio/rec-005.m4a' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 35, to: 41, seconds: 138, file: 'audio/rec-049.m4a' },
     { surah: 'إبراهيم', number: 14, kind: 'range', from: 42, to: 52, seconds: 255, file: 'audio/ibrahim-42-52.mp3' },
     { surah: 'النحل', number: 16, kind: 'range', from: 45, to: 67, seconds: 374, file: 'audio/rec-004.m4a' },
     { surah: 'النحل', number: 16, kind: 'surah', seconds: 322, file: 'audio/rec-026.m4a' },
@@ -74,6 +75,7 @@
     { surah: 'طه', number: 20, kind: 'surah', seconds: 581, file: 'audio/rec-043.m4a' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 1, to: 24, seconds: 365, file: 'audio/anbiya-1-24.mp3' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 1, to: 35, seconds: 494, file: 'audio/rec-015.m4a' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 83, to: 112, seconds: 537, file: 'audio/rec-042.m4a' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 87, to: 94, seconds: 156, file: 'audio/anbiya-87-94.mp3' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 94, to: 112, seconds: 371, file: 'audio/anbiya-94-112.mp3' },
     { surah: 'الأنبياء', number: 21, kind: 'range', from: 95, to: 104, seconds: 225, file: 'audio/anbiya-95-104.mp3' },
@@ -90,9 +92,11 @@
     { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, seconds: 314, file: 'audio/rec-002.m4a' },
     { surah: 'النمل', number: 27, kind: 'verse', from: 45, seconds: 475, file: 'audio/rec-085.m4a' },
     { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, seconds: 307, file: 'audio/naml-54-64.mp3' },
+    { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, seconds: 308, file: 'audio/rec-038.m4a' },
     { surah: 'النمل', number: 27, kind: 'range', from: 87, to: 93, seconds: 158, file: 'audio/naml-87-93.mp3' },
     { surah: 'القصص', number: 28, kind: 'surah', seconds: 493, file: 'audio/rec-003.m4a' },
     { surah: 'القصص', number: 28, kind: 'surah', seconds: 256, file: 'audio/rec-046.m4a' },
+    { surah: 'العنكبوت', number: 29, kind: 'verse', from: 44, seconds: 581, file: 'audio/rec-036.m4a' },
     { surah: 'العنكبوت', number: 29, kind: 'surah', seconds: 256, file: 'audio/rec-024.m4a' },
     { surah: 'الروم', number: 30, kind: 'range', from: 41, to: 50, seconds: 220, file: 'audio/rum-41-50.mp3' },
     { surah: 'الروم', number: 30, kind: 'range', from: 50, to: 60, seconds: 204, file: 'audio/rum-50-60.mp3' },
@@ -163,15 +167,11 @@
     { surah: 'نوح', number: 71, kind: 'range', from: 17, to: 28, seconds: 157, file: 'audio/nuh-zayed.mp3' },
     { surah: 'النبأ', number: 78, kind: 'verse', from: 31, seconds: 131, file: 'audio/rec-071.m4a' },
     { title: 'تلاوة', kind: 'none', seconds: 241, file: 'audio/rec-001.m4a' },
-    { title: 'تلاوة حجازية', kind: 'none', seconds: 148, file: 'audio/rec-025.m4a' },
-    { title: 'من صلاة الفجر', kind: 'none', seconds: 581, file: 'audio/rec-036.m4a' },
-    { title: 'من صلاة العشاء', kind: 'none', seconds: 308, file: 'audio/rec-038.m4a' },
-    { title: 'تلاوة', kind: 'none', seconds: 537, file: 'audio/rec-042.m4a' },
-    { title: 'تلاوة', kind: 'none', seconds: 138, file: 'audio/rec-049.m4a' },
   ];
 
   var ADHAN = [
-    { title: 'أذان العشاء', note: '٢٩ مارس', seconds: 238, file: 'audio/adhan-isha.m4a' }
+    { title: 'أذان العشاء', note: '٢٩ مارس', seconds: 238, file: 'audio/adhan-isha.m4a' },
+    { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' }
   ];
 
   var AR = '٠١٢٣٤٥٦٧٨٩';
