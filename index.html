@@ -7,7 +7,7 @@
 <meta name="description" content="تلاوات قرآنية للشيخ عبد الحميد زايد: تسمعها من الموقع وتنزّلها على جهازك.">
 <meta name="theme-color" content="#f4ecdd">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -45,17 +45,24 @@
   <section class="hero">
     <img class="hero-img" src="assets/img/mosque-arch.jpg" alt="صحن مسجد بأقواس حجرية وقبة بعيدة في الضوء" width="1313" height="875">
     <div class="hero-veil" aria-hidden="true"></div>
-    <div class="wrap hero-copy">
-      <p class="hero-kicker">تلاوات قرآنية</p>
-      <h1 class="hero-name">الشيخ عبد الحميد زايد</h1>
-      <p class="hero-line">مختارات من تلاواته، تسمعها من هنا وتنزّلها على جهازك.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-solid" id="hero-play">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="btn-icon"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          <span>ابدأ الاستماع</span>
-        </button>
-        <a class="btn btn-ghost" href="#library" data-open-rawae>تصفّح التلاوات</a>
+    <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">تلاوات قرآنية</p>
+        <h1 class="hero-name">الشيخ عبد الحميد زايد</h1>
+        <p class="hero-line">مختارات من تلاواته، تسمعها من هنا وتنزّلها على جهازك.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-solid" id="hero-play">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="btn-icon"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <span>ابدأ الاستماع</span>
+          </button>
+          <a class="btn btn-ghost" href="#library" data-open-rawae>تصفّح التلاوات</a>
+        </div>
       </div>
+      <figure class="hero-portrait">
+        <img src="assets/img/sheikh.jpg" alt="الشيخ عبد الحميد زايد أمام ميكروفون في غرفة تسجيل" width="1000" height="1000">
+      </figure>
+    </div>
     </div>
   </section>
 
@@ -144,8 +151,25 @@
 
   <section class="section about" id="about">
     <div class="wrap about-inner">
-      <h2 class="section-title">عن الموقع</h2>
-      <p class="about-text">هذا الموقع يجمع تلاوات الشيخ عبد الحميد زايد في مكان واحد: تختار التلاوة، تسمعها، وتنزّلها إن أردت. لا إعلانات، ولا حساب، ولا شيء يحجب الصوت.</p>
+      <div class="about-grid">
+        <img class="about-photo" src="assets/img/sheikh.jpg" alt="الشيخ عبد الحميد زايد أمام ميكروفون في غرفة تسجيل" width="1000" height="1000">
+        <div class="about-body">
+          <h2 class="section-title">عن الموقع</h2>
+          <!-- BIO: نبذة الشيخ. تُزاد تفاصيلها هنا حين يرسلها أحمد. -->
+          <p class="about-bio" id="about-bio">إمام مسجد يوسف مال لله بمدينة نصر، الحي السادس.</p>
+          <p class="about-text">هذا الموقع يجمع تلاوات الشيخ عبد الحميد زايد في مكان واحد: تختار التلاوة، تسمعها، وتنزّلها إن أردت. لا إعلانات، ولا حساب، ولا شيء يحجب الصوت.</p>
+          <div class="social social-about">
+            <a class="social-link" href="https://t.me/Abdelhamedzayed" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 6.8-1.6 7.6c-.1.6-.5.7-.9.4l-2.5-1.9-1.2 1.2c-.1.1-.3.3-.6.3l.2-2.6 4.7-4.2c.2-.2 0-.3-.3-.1l-5.8 3.7-2.5-.8c-.5-.2-.5-.5.1-.8l9.7-3.7c.5-.2.9.1.7.9z"/></svg>
+              <span>تلجرام</span>
+            </a>
+            <a class="social-link" href="https://www.facebook.com/profile.php?id=61578816212029" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+              <span>فيسبوك</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -161,6 +185,16 @@
       <span>الشيخ عبد الحميد زايد</span>
     </div>
     <p class="foot-note">كل التلاوات للشيخ، والموقع يجمعها للاستماع والتحميل.</p>
+    <div class="social foot-social">
+      <a class="social-link" href="https://t.me/Abdelhamedzayed" target="_blank" rel="noopener" aria-label="قناة الشيخ على تلجرام">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 6.8-1.6 7.6c-.1.6-.5.7-.9.4l-2.5-1.9-1.2 1.2c-.1.1-.3.3-.6.3l.2-2.6 4.7-4.2c.2-.2 0-.3-.3-.1l-5.8 3.7-2.5-.8c-.5-.2-.5-.5.1-.8l9.7-3.7c.5-.2.9.1.7.9z"/></svg>
+        <span>تلجرام</span>
+      </a>
+      <a class="social-link" href="https://www.facebook.com/profile.php?id=61578816212029" target="_blank" rel="noopener" aria-label="صفحة الشيخ على فيسبوك">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        <span>فيسبوك</span>
+      </a>
+    </div>
     <p class="foot-year">٢٠٢٦</p>
   </div>
 </footer>
@@ -206,6 +240,6 @@
   <audio id="audio" preload="none"></audio>
 </div>
 
-<script src="assets/js/app.js?v=8" defer></script>
+<script src="assets/js/app.js?v=9" defer></script>
 </body>
 </html>
