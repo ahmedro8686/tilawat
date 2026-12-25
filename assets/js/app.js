@@ -174,7 +174,7 @@
   ];
 
   var ADHAN = [
-    { title: 'أذان العشاء', note: '٢٩ مارس', seconds: 238, file: 'audio/adhan-isha.m4a' },
+    { title: 'أذان', note: '٢٩ مارس', seconds: 238, file: 'audio/adhan-isha.m4a' },
     { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' }
   ];
 
