@@ -692,7 +692,6 @@ body.has-player .card-next { display: inline-flex; }
   width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
   border-radius: 10px; background: #1b1712;
 }
-.card.is-video .card-play { position: absolute; inset-inline-start: 20px; bottom: 64px; background: rgba(0,0,0,.55); color: #fff; }
 
 .vmodal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
 .vmodal[hidden] { display: none; }
@@ -718,5 +717,4 @@ body.has-video { overflow: hidden; }
   .vmodal { padding: 8px; }
   .vmodal-panel { padding: 10px; gap: 8px; }
   #video { max-height: 58dvh; }
-  .card.is-video .card-play { bottom: 60px; }
 }
