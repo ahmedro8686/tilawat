@@ -286,6 +286,7 @@
   }
 
 var FULL = [
+    { surah: 'الفاتحة', number: 1, kind: 'surah', seconds: 50, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s001-1-7.mp3' },
     { surah: 'آل عمران', number: 3, kind: 'surah', seconds: 4155, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s003-1-200.mp3' },
     { surah: 'النساء', number: 4, kind: 'surah', seconds: 4355, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s004-1-176.mp3' },
     { surah: 'المائدة', number: 5, kind: 'surah', seconds: 3372, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s005-1-120.mp3' },
