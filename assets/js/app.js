@@ -239,6 +239,7 @@
     { video: true, surah: 'الجاثية', number: 45, kind: 'range', from: 27, to: 31, seconds: 84, file: 'assets/video/v4.mp4', poster: 'assets/video/v4.jpg' },
     { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 56, to: 59, seconds: 86, file: 'assets/video/v5.mp4', poster: 'assets/video/v5.jpg' },
     { video: true, surah: 'النجم', number: 53, kind: 'range', from: 1, to: 21, seconds: 108, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/video-v11.mp4', poster: 'assets/video/v11.jpg' },
+    { video: true, surah: 'ق', number: 50, kind: 'range', from: 16, to: 22, seconds: 148, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/video-v13.mp4', poster: 'assets/video/v13.jpg' },
     { video: true, surah: 'الأنبياء', number: 21, kind: 'range', from: 105, to: 112, seconds: 112, file: 'assets/video/v6.mp4', poster: 'assets/video/v6.jpg' },
     { video: true, surah: 'الكهف', number: 18, kind: 'range', from: 46, to: 49, seconds: 103, file: 'assets/video/v7.mp4', poster: 'assets/video/v7.jpg' },
     { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 73, to: 74, seconds: 70, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/video-v10.mp4', poster: 'assets/video/v10.jpg' },
