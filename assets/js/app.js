@@ -137,7 +137,7 @@
     { surah: 'الفتح', number: 48, kind: 'range', from: 27, to: 29, seconds: 148, file: 'audio/fath-27-29.mp3' },
     { surah: 'ق', number: 50, kind: 'range', from: 1, to: 35, seconds: 569, file: 'audio/qaf-1-35.mp3' },
     { surah: 'ق', number: 50, kind: 'surah', seconds: 532, file: 'audio/rec-030.m4a' },
-    { surah: 'الذاريات', number: 51, kind: 'surah', seconds: 298, file: 'audio/rec-074.m4a' },
+    { surah: 'الذاريات', number: 51, kind: 'range', from: 1, to: 37, seconds: 298, file: 'audio/rec-074.m4a' },
     { surah: 'الطور', number: 52, kind: 'surah', seconds: 512, file: 'audio/rec-031.m4a' },
     { surah: 'النجم', number: 53, kind: 'verse', from: 26, seconds: 196, file: 'audio/rec-064.m4a' },
     { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 25, seconds: 201, file: 'audio/rahman-1-25.mp3' },
