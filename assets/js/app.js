@@ -283,8 +283,10 @@
   }
 
 var FULL = [
+    { surah: 'الرحمن', number: 55, kind: 'surah', seconds: 753, file: 'audio/s055-1-78.mp3' },
     { surah: 'الصف', number: 61, kind: 'surah', seconds: 308, file: 'audio/s061-1-14.mp3' },
     { surah: 'نوح', number: 71, kind: 'surah', seconds: 294, file: 'audio/s071-1-28.mp3' },
+    { surah: 'القيامة', number: 75, kind: 'surah', seconds: 252, file: 'audio/s075-1-40.mp3' },
     { surah: 'الانفطار', number: 82, kind: 'surah', seconds: 117, file: 'audio/s082-1-19.mp3' },
   ];
 
