@@ -99,7 +99,8 @@
   var PLAYLISTS = [
     { id: 'rawae', name: 'الروائع', heading: 'التلاوات', tracks: TRACKS },
     { id: 'videos', name: 'الفيديوهات', heading: 'الفيديوهات', soon: 'سيتم إضافة الفيديوهات قريبًا' },
-    { id: 'full', name: 'السور الكاملة', heading: 'السور الكاملة', soon: 'سيتم إضافة السور الكاملة قريبًا' }
+    { id: 'full', name: 'السور الكاملة', heading: 'السور الكاملة', soon: 'سيتم إضافة السور الكاملة قريبًا' },
+    { id: 'adhan', name: 'الأذان', heading: 'الأذان', soon: 'سيتم إضافة الأذان قريبًا' }
   ];
   var active = PLAYLISTS[0];
 
@@ -111,6 +112,9 @@
   var sectionTitle = document.getElementById('section-title');
   var searchBox = document.getElementById('search-box');
   var panel = document.getElementById('library-panel');
+  var library = document.getElementById('library');
+  var soon = document.getElementById('soon');
+  var soonText = document.getElementById('soon-text');
 
   var player = document.getElementById('player');
   var audio = document.getElementById('audio');
@@ -205,21 +209,32 @@
   function setPlaylist(id) {
     var picked = null;
     PLAYLISTS.forEach(function (item) { if (item.id === id) picked = item; });
-    if (!picked || !picked.tracks || !picked.tracks.length) return;
+    if (!picked) return;
     active = picked;
 
-    panel.setAttribute('aria-label', active.heading);
-    sectionTitle.textContent = active.heading;
-    count.hidden = false;
-    count.textContent = ar(active.tracks.length) + ' تلاوة';
-    searchBox.hidden = false;
-    grid.hidden = false;
+    var tracks = picked.tracks || [];
+    var hasTracks = tracks.length > 0;
+
+    library.hidden = false;
+    panel.setAttribute('aria-label', picked.heading);
+    sectionTitle.textContent = picked.heading;
+    count.hidden = !hasTracks;
+    count.textContent = hasTracks ? ar(tracks.length) + ' تلاوة' : '';
+    searchBox.hidden = !hasTracks;
+    grid.hidden = !hasTracks;
     empty.hidden = true;
+    soon.hidden = hasTracks;
+    soonText.textContent = hasTracks ? '' : picked.soon;
     search.value = '';
 
-    var cardMeta = document.querySelector('[data-open-playlist="' + active.id + '"] [data-card-meta]');
-    if (cardMeta) cardMeta.textContent = ar(active.tracks.length) + ' تلاوة';
+    var cardMeta = document.querySelector('[data-open-playlist="' + picked.id + '"] [data-card-meta]');
+    if (cardMeta) cardMeta.textContent = ar(tracks.length) + ' تلاوة';
+
     render();
+
+    if (library.scrollIntoView) {
+      library.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   /* ---------- حالة الأزرار ---------- */
@@ -407,25 +422,21 @@
 
   plCards.forEach(function (card) {
     card.addEventListener('click', function () {
-      var picked = playlistById(card.getAttribute('data-open-playlist'));
-      if (!picked) return;
-      if (picked.tracks && picked.tracks.length) {
-        setPlaylist(picked.id);
-        var library = document.getElementById('library');
-        if (library && library.scrollIntoView) {
-          library.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        return;
-      }
-      var note = card.querySelector('[data-card-note]');
-      if (note) {
-        note.textContent = picked.soon;
-        note.hidden = false;
-      }
+      setPlaylist(card.getAttribute('data-open-playlist'));
+    });
+  });
+
+  /* ---------- روابط تفتح الروائع ---------- */
+  var browseLinks = Array.prototype.slice.call(document.querySelectorAll('[data-open-rawae]'));
+  browseLinks.forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      setPlaylist('rawae');
     });
   });
 
   heroPlay.addEventListener('click', function () { setPlaylist('rawae'); play(0); });
 
-  setPlaylist('rawae');
+  /* الصفحة تبدأ فاضية: مفيش تلاوات غير لما الزائر يختار بلايست. */
+  paint();
 })();
