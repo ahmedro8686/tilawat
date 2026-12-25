@@ -248,6 +248,7 @@
   var plToggle = document.getElementById('pl-toggle');
   var plPrev = document.getElementById('pl-prev');
   var plNext = document.getElementById('pl-next');
+  var plShuffle = document.getElementById('pl-shuffle');
   var plDl = document.getElementById('pl-dl');
   var plClose = document.getElementById('pl-close');
 
@@ -405,6 +406,7 @@
     var cardMeta = document.querySelector('[data-open-playlist="' + picked.id + '"] [data-card-meta]');
     if (cardMeta) cardMeta.textContent = ar(tracks.length) + ' ' + (picked.unit || 'تلاوة');
     queue.length = 0;
+    shuffleBag = [];
 
     render();
 
@@ -497,6 +499,25 @@
     return index;
   }
 
+  /* ترتيب عشوائي: كومة عشوائية من كل التلاوات، بدون تكرار. */
+  var shuffled = false;
+  var shuffleBag = [];
+  function buildBag(except) {
+    var tracks = active.tracks || [];
+    shuffleBag = [];
+    for (var i = 0; i < tracks.length; i++) if (i !== except) shuffleBag.push(i);
+    for (var j = shuffleBag.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = shuffleBag[j];
+      shuffleBag[j] = shuffleBag[k];
+      shuffleBag[k] = tmp;
+    }
+  }
+  function nextShuffled() {
+    if (!shuffleBag.length) buildBag(current);
+    return shuffleBag.length ? shuffleBag.shift() : -1;
+  }
+
   function step(delta) {
     var tracks = active.tracks || [];
     if (!tracks.length) return;
@@ -505,6 +526,10 @@
       if (queued >= 0) return play(queued);
     }
     if (current < 0) return play(0);
+    if (shuffled && delta > 0) {
+      var pick = nextShuffled();
+      if (pick >= 0) return play(pick);
+    }
     var next = current + delta;
     if (next < 0) next = tracks.length - 1;
     if (next >= tracks.length) next = 0;
@@ -515,6 +540,13 @@
   plToggle.addEventListener('click', toggle);
   plPrev.addEventListener('click', function () { step(-1); });
   plNext.addEventListener('click', function () { step(1); });
+  plShuffle.addEventListener('click', function () {
+    shuffled = !shuffled;
+    plShuffle.setAttribute('aria-pressed', String(shuffled));
+    shuffleBag = [];
+    if (shuffled) buildBag(current);
+    plStatus.textContent = shuffled ? 'ترتيب عشوائي' : 'الترتيب الأصلي';
+  });
   plClose.addEventListener('click', function () {
     audio.pause();
     audio.removeAttribute('src');

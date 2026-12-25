@@ -674,3 +674,6 @@ body.has-player .card-next { display: inline-flex; }
   color: var(--ink); text-decoration: none; font-size: .82rem;
 }
 .share-link:hover { background: var(--bg-alt); border-color: var(--accent); color: var(--accent); }
+
+/* ---------- shuffle ---------- */
+#pl-shuffle[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
