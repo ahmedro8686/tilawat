@@ -181,7 +181,7 @@
   /* الفيديوهان ٢ و٣ صورتهما سوداء في الأصل، فملصقهما علامة الموقع.
      لتبديلهما لاحقًا: استبدل assets/video/vN.mp4 و vN.jpg بنفس الاسمين. */
   var VIDEOS = [
-    { video: true, surah: 'البقرة', number: 2, kind: 'verse', from: 259, seconds: 92, file: 'assets/video/v1.mp4', poster: 'assets/video/v1.jpg' },
+    { video: true, surah: 'البقرة', number: 2, kind: 'verse', from: 185, seconds: 92, file: 'assets/video/v1.mp4', poster: 'assets/video/v1.jpg' },
     { video: true, surah: 'الحديد', number: 57, kind: 'range', from: 16, to: 17, seconds: 90, file: 'assets/video/v2.mp4', poster: 'assets/video/v2.jpg' },
     { video: true, surah: 'البقرة', number: 2, kind: 'verse', from: 259, seconds: 84, file: 'assets/video/v3.mp4', poster: 'assets/video/v3.jpg' },
     { video: true, surah: 'الجاثية', number: 45, kind: 'range', from: 27, to: 31, seconds: 84, file: 'assets/video/v4.mp4', poster: 'assets/video/v4.jpg' },
