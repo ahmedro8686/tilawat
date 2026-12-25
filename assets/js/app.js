@@ -219,11 +219,9 @@
     { surah: 'الجمعة', number: 62, kind: 'range', from: 1, to: 11, seconds: 187, file: 'audio/rec-006.m4a' },
     { surah: 'التحريم', number: 66, kind: 'range', from: 6, to: 12, seconds: 231, file: 'audio/tahrim-6-12.mp3' },
     { surah: 'الحاقة', number: 69, kind: 'range', from: 1, to: 24, seconds: 196, file: 'audio/haqqah-b.mp3' },
-    { surah: 'الحاقة', number: 69, kind: 'range', from: 1, to: 50, seconds: 415, file: 'audio/s069-1-50.mp3' },
     { surah: 'الحاقة', number: 69, kind: 'range', from: 19, to: 37, seconds: 212, file: 'audio/haqqah-19-37.mp3' },
     { surah: 'الحاقة', number: 69, kind: 'range', from: 25, to: 43, seconds: 130, file: 'audio/haqqah-a.mp3' },
     { surah: 'نوح', number: 71, kind: 'range', from: 17, to: 28, seconds: 157, file: 'audio/nuh-zayed.mp3' },
-    { surah: 'القيامة', number: 75, kind: 'range', from: 1, to: 39, seconds: 252, file: 'audio/s075-1-39.mp3' },
     { surah: 'النبأ', number: 78, kind: 'verse', from: 31, seconds: 131, file: 'audio/rec-071.m4a' },
   ];
 
@@ -300,6 +298,7 @@ var FULL = [
     { surah: 'الذاريات', number: 51, kind: 'surah', seconds: 547, file: 'audio/s051-1-60.mp3' },
     { surah: 'الرحمن', number: 55, kind: 'surah', seconds: 753, file: 'audio/s055-1-78.mp3' },
     { surah: 'الصف', number: 61, kind: 'surah', seconds: 308, file: 'audio/s061-1-14.mp3' },
+    { surah: 'الحاقة', number: 69, kind: 'surah', seconds: 415, file: 'audio/s069-1-52.mp3' },
     { surah: 'نوح', number: 71, kind: 'surah', seconds: 294, file: 'audio/s071-1-28.mp3' },
     { surah: 'القيامة', number: 75, kind: 'surah', seconds: 252, file: 'audio/s075-1-40.mp3' },
     { surah: 'الانفطار', number: 82, kind: 'surah', seconds: 117, file: 'audio/s082-1-19.mp3' },
