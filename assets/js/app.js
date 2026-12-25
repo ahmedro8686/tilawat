@@ -295,7 +295,7 @@ var FULL = [
     { surah: 'فاطر', number: 35, kind: 'surah', seconds: 1053, file: 'audio/s035-1-45.mp3' },
     { surah: 'يس', number: 36, kind: 'surah', seconds: 970, file: 'audio/s036-1-83.mp3' },
     { surah: 'غافر', number: 40, kind: 'surah', seconds: 1707, file: 'audio/s040-1-85.mp3' },
-    { surah: 'الأحقاف', number: 46, kind: 'surah', seconds: 814, file: 'audio/s046-1-35.mp3' },
+    { surah: 'الأحقاف', number: 46, kind: 'surah', seconds: 814, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s046-1-35.mp3' },
     { surah: 'ق', number: 50, kind: 'surah', seconds: 680, file: 'audio/s050-1-45.mp3' },
     { surah: 'الذاريات', number: 51, kind: 'surah', seconds: 547, file: 'audio/s051-1-60.mp3' },
     { surah: 'الطور', number: 52, kind: 'surah', seconds: 474, file: 'audio/s052-1-49.mp3' },
