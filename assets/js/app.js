@@ -710,6 +710,14 @@
     if (/^#\/t\//.test(location.hash || '')) openFromHash();
   });
 
+  /* تسجيل عامل الخدمة: شرط المتصفح لتثبيت الموقع كتطبيق. لا يخزّن شيئًا. */
+  var swSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && swSecure) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* لا يهم */ });
+    });
+  }
+
   /* الصفحة تبدأ فاضية: مفيش تلاوات غير لما الزائر يختار بلايست. */
   paint();
   openFromHash();
