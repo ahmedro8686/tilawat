@@ -284,11 +284,22 @@
   }
 
 var FULL = [
+    { surah: 'آل عمران', number: 3, kind: 'surah', seconds: 4155, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s003-1-200.mp3' },
+    { surah: 'النساء', number: 4, kind: 'surah', seconds: 4355, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s004-1-176.mp3' },
+    { surah: 'المائدة', number: 5, kind: 'surah', seconds: 3372, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s005-1-120.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'surah', seconds: 3660, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s006-1-165.mp3' },
     { surah: 'الأعراف', number: 7, kind: 'surah', seconds: 4160, file: 'audio/s007-1-206.mp3' },
+    { surah: 'الأنفال', number: 8, kind: 'surah', seconds: 1721, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s008-1-75.mp3' },
     { surah: 'التوبة', number: 9, kind: 'surah', seconds: 3254, file: 'audio/s009-1-129.mp3' },
     { surah: 'يونس', number: 10, kind: 'surah', seconds: 2006, file: 'audio/s010-1-109.mp3' },
+    { surah: 'هود', number: 11, kind: 'surah', seconds: 2005, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s011-1-123.mp3' },
     { surah: 'الرعد', number: 13, kind: 'surah', seconds: 1259, file: 'audio/s013-1-43.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'surah', seconds: 1331, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s014-1-52.mp3' },
     { surah: 'الحجر', number: 15, kind: 'surah', seconds: 733, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s015-1-99.mp3' },
+    { surah: 'النحل', number: 16, kind: 'surah', seconds: 2061, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s016-1-128.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'surah', seconds: 1995, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s017-1-111.mp3' },
+    { surah: 'الكهف', number: 18, kind: 'surah', seconds: 1728, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s018-1-110.mp3' },
+    { surah: 'مريم', number: 19, kind: 'surah', seconds: 1234, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/s019-1-98.mp3' },
     { surah: 'الحج', number: 22, kind: 'surah', seconds: 1508, file: 'audio/s022-1-78.mp3' },
     { surah: 'المؤمنون', number: 23, kind: 'surah', seconds: 1432, file: 'audio/s023-1-118.mp3' },
     { surah: 'النور', number: 24, kind: 'surah', seconds: 1665, file: 'audio/s024-1-64.mp3' },
