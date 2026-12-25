@@ -227,7 +227,8 @@
 
   var ADHAN = [
     { title: 'أذان', note: '', seconds: 238, file: 'audio/adhan-isha.m4a' },
-    { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' }
+    { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' },
+    { title: 'أذان', note: '', seconds: 315, file: 'audio/adhan-3.mp3' }
   ];
 
   /* فيديوهات مصوّرة. لكل فيديو ملصق (poster) يظهر قبل التشغيل. */
