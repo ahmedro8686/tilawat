@@ -203,6 +203,19 @@
     return titleOf(track) + tail + '.' + ext;
   }
 
+  /* رابط ثابت لكل تلاوة: #/t/<اسم الملف> — يفتح الصفحة على نفس التلاوة. */
+  var SHARE_BASE = 'https://ahmedro8686.github.io/tilawat/';
+  function slugOf(track) {
+    return (track.file.split('/').pop() || '').replace(/\.[^.]+$/, '');
+  }
+  function shareUrl(track) {
+    return SHARE_BASE + '#/t/' + encodeURIComponent(slugOf(track));
+  }
+  function shareTitle(track) {
+    var note = noteOf(track);
+    return titleOf(track) + (note ? ' - ' + note : '') + ' - ' + RECITER;
+  }
+
   // البلايستات: كل بلايست له اسم وعنوان، وإما قائمة تلاوات أو رسالة «قريبًا».
   var PLAYLISTS = [
     { id: 'rawae', name: 'الروائع', heading: 'التلاوات', tracks: TRACKS },
@@ -303,9 +316,42 @@
       '<span>التالي</span>';
     queued.addEventListener('click', function () { queueTrack(index, queued); });
 
+    var share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'card-share';
+    share.setAttribute('aria-label', 'مشاركة ' + titleOf(track));
+    share.setAttribute('aria-expanded', 'false');
+    share.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v9m0 0 3.4-3.4M12 13 8.6 9.6"/><path d="M5.5 13.5V19h13v-5.5"/></svg>' +
+      '<span>مشاركة</span>';
+
+    var shareRow = document.createElement('div');
+    shareRow.className = 'share-row';
+    shareRow.hidden = true;
+    var trackUrl = shareUrl(track);
+    var trackText = shareTitle(track);
+    [
+      { label: 'واتساب', href: 'https://wa.me/?text=' + encodeURIComponent(trackText + ' ' + trackUrl) },
+      { label: 'تلجرام', href: 'https://t.me/share/url?url=' + encodeURIComponent(trackUrl) + '&text=' + encodeURIComponent(trackText) },
+      { label: 'فيسبوك', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(trackUrl) }
+    ].forEach(function (item) {
+      var link = document.createElement('a');
+      link.className = 'share-link';
+      link.href = item.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = item.label;
+      shareRow.appendChild(link);
+    });
+    share.addEventListener('click', function () {
+      shareRow.hidden = !shareRow.hidden;
+      share.setAttribute('aria-expanded', String(!shareRow.hidden));
+    });
+
     var actions = document.createElement('div');
     actions.className = 'card-actions';
     actions.appendChild(queued);
+    actions.appendChild(share);
     actions.appendChild(dl);
 
     foot.appendChild(time);
@@ -314,6 +360,7 @@
     card.appendChild(top);
     if (range) card.appendChild(range);
     card.appendChild(foot);
+    card.appendChild(shareRow);
 
     return { el: card, button: button };
   }
@@ -333,7 +380,7 @@
   }
 
   /* ---------- البلايستات ---------- */
-  function setPlaylist(id) {
+  function setPlaylist(id, opts) {
     var picked = null;
     PLAYLISTS.forEach(function (item) { if (item.id === id) picked = item; });
     if (!picked) return;
@@ -361,7 +408,7 @@
 
     render();
 
-    if (library.scrollIntoView) {
+    if (!(opts && opts.noScroll) && library.scrollIntoView) {
       library.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -408,6 +455,8 @@
         album: noteOf(track)
       });
     }
+
+    try { history.replaceState(null, '', '#/t/' + encodeURIComponent(slugOf(track))); } catch (error) { /* لا يهم */ }
 
     audio.src = track.file;
     var started = audio.play();
@@ -599,6 +648,37 @@
     }
   });
 
+  /* رابط #/t/<اسم الملف> يفتح التلاوة نفسها جاهزة للتشغيل. */
+  function openFromHash() {
+    var match = /^#\/t\/(.+)$/.exec(location.hash || '');
+    if (!match) return false;
+    var slug = decodeURIComponent(match[1]);
+    for (var p = 0; p < PLAYLISTS.length; p++) {
+      var list = PLAYLISTS[p].tracks || [];
+      for (var i = 0; i < list.length; i++) {
+        if (slugOf(list[i]) !== slug) continue;
+        setPlaylist(PLAYLISTS[p].id, { noScroll: true });
+        play(i);
+        var target = cards[i] && cards[i].el;
+        if (target && target.scrollIntoView) {
+          requestAnimationFrame(function () {
+            target.scrollIntoView({ block: 'center', behavior: 'instant' });
+          });
+        }
+        setTimeout(function () {
+          if (current >= 0 && audio.paused) plStatus.textContent = 'اضغط تشغيل للاستماع.';
+        }, 800);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (/^#\/t\//.test(location.hash || '')) openFromHash();
+  });
+
   /* الصفحة تبدأ فاضية: مفيش تلاوات غير لما الزائر يختار بلايست. */
   paint();
+  openFromHash();
 })();

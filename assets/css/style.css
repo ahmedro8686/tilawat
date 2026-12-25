@@ -654,3 +654,23 @@ body.has-player .card-next { display: inline-flex; }
   .about-grid { flex-direction: column; }
   .about-photo { width: 124px; }
 }
+
+/* ---------- share ---------- */
+.card-share {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 6px 12px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: transparent; color: var(--muted);
+  font: inherit; font-size: .8rem; cursor: pointer;
+}
+.card-share svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.card-share:hover { color: var(--ink); border-color: var(--accent); background: var(--bg-alt); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.share-row[hidden] { display: none; }
+.share-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  color: var(--ink); text-decoration: none; font-size: .82rem;
+}
+.share-link:hover { background: var(--bg-alt); border-color: var(--accent); color: var(--accent); }
