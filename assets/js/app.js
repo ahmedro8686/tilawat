@@ -177,6 +177,11 @@
     { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' }
   ];
 
+  /* فيديوهات مصوّرة. لكل فيديو ملصق (poster) يظهر قبل التشغيل. */
+  var VIDEOS = [
+    { video: true, surah: 'البقرة', number: 2, kind: 'verse', from: 259, seconds: 92, file: 'assets/video/v1.mp4', poster: 'assets/video/v1.jpg' }
+  ];
+
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(value) {
     return String(value).replace(/[0-9]/g, function (d) { return AR[Number(d)]; });
@@ -209,7 +214,7 @@
     return (track.file.split('/').pop() || '').replace(/\.[^.]+$/, '');
   }
   function shareUrl(track) {
-    return SHARE_BASE + '#/t/' + encodeURIComponent(slugOf(track));
+    return SHARE_BASE + (track.video ? '#/v/' : '#/t/') + encodeURIComponent(slugOf(track));
   }
   function shareTitle(track) {
     var note = noteOf(track);
@@ -219,7 +224,7 @@
   // البلايستات: كل بلايست له اسم وعنوان، وإما قائمة تلاوات أو رسالة «قريبًا».
   var PLAYLISTS = [
     { id: 'rawae', name: 'الروائع', heading: 'التلاوات', tracks: TRACKS },
-    { id: 'videos', name: 'الفيديوهات', heading: 'الفيديوهات', soon: 'سيتم إضافة الفيديوهات قريبًا' },
+    { id: 'videos', name: 'الفيديوهات', heading: 'الفيديوهات', unit: 'فيديو', tracks: VIDEOS },
     { id: 'full', name: 'السور الكاملة', heading: 'السور الكاملة', soon: 'سيتم إضافة السور الكاملة قريبًا' },
     { id: 'adhan', name: 'الأذان', heading: 'الأذان', unit: 'أذان', tracks: ADHAN }
   ];
@@ -260,7 +265,16 @@
   /* ---------- بناء البطاقات ---------- */
   function buildCard(track, index) {
     var card = document.createElement('article');
-    card.className = 'card';
+    card.className = 'card' + (track.video ? ' is-video' : '');
+    if (track.video) {
+      var thumb = document.createElement('img');
+      thumb.className = 'card-thumb';
+      thumb.src = track.poster;
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.width = 480; thumb.height = 848;
+      card.appendChild(thumb);
+    }
 
     var top = document.createElement('div');
     top.className = 'card-top';
@@ -278,6 +292,7 @@
       '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
     button.querySelector('.eq').style.display = 'none';
     button.addEventListener('click', function () {
+      if (track.video) { openVideo(index); return; }
       if (current === index) toggle();
       else play(index);
     });
@@ -539,6 +554,61 @@
   /* ---------- المشغّل ---------- */
   plToggle.addEventListener('click', toggle);
   plPrev.addEventListener('click', function () { step(-1); });
+  /* ---------- مشغّل الفيديو ---------- */
+  var vmodal = document.getElementById('vmodal');
+  var vmodalBack = document.getElementById('vmodal-back');
+  var video = document.getElementById('video');
+  var vTitle = document.getElementById('v-title');
+  var vRange = document.getElementById('v-range');
+  var vShare = document.getElementById('v-share');
+  var vClose = document.getElementById('v-close');
+
+  function fillShare(container, track) {
+    container.innerHTML = '';
+    var url = shareUrl(track);
+    var text = shareTitle(track);
+    [
+      { label: 'واتساب', href: 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url) },
+      { label: 'تلجرام', href: 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text) },
+      { label: 'فيسبوك', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) }
+    ].forEach(function (item) {
+      var link = document.createElement('a');
+      link.className = 'share-link';
+      link.href = item.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = item.label;
+      container.appendChild(link);
+    });
+  }
+
+  function openVideo(index) {
+    var track = (active.tracks || [])[index];
+    if (!track || !track.video) return;
+    vTitle.textContent = titleOf(track);
+    vRange.textContent = noteOf(track);
+    video.poster = track.poster || '';
+    video.src = track.file;
+    fillShare(vShare, track);
+    vmodal.hidden = false;
+    document.body.classList.add('has-video');
+    try { history.replaceState(null, '', '#/v/' + encodeURIComponent(slugOf(track))); } catch (error) { /* لا يهم */ }
+  }
+
+  function closeVideo() {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    vmodal.hidden = true;
+    document.body.classList.remove('has-video');
+  }
+
+  vClose.addEventListener('click', closeVideo);
+  vmodalBack.addEventListener('click', closeVideo);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !vmodal.hidden) closeVideo();
+  });
+
   plNext.addEventListener('click', function () { step(1); });
   plShuffle.addEventListener('click', function () {
     shuffled = !shuffled;
@@ -682,15 +752,17 @@
 
   /* رابط #/t/<اسم الملف> يفتح التلاوة نفسها جاهزة للتشغيل. */
   function openFromHash() {
-    var match = /^#\/t\/(.+)$/.exec(location.hash || '');
+    var match = /^#\/(t|v)\/(.+)$/.exec(location.hash || '');
     if (!match) return false;
-    var slug = decodeURIComponent(match[1]);
+    var isVideo = match[1] === 'v';
+    var slug = decodeURIComponent(match[2]);
     for (var p = 0; p < PLAYLISTS.length; p++) {
       var list = PLAYLISTS[p].tracks || [];
       for (var i = 0; i < list.length; i++) {
         if (slugOf(list[i]) !== slug) continue;
+        if (!!list[i].video !== isVideo) continue;
         setPlaylist(PLAYLISTS[p].id, { noScroll: true });
-        play(i);
+        if (isVideo) openVideo(i); else play(i);
         var target = cards[i] && cards[i].el;
         if (target && target.scrollIntoView) {
           requestAnimationFrame(function () {
@@ -707,7 +779,7 @@
   }
 
   window.addEventListener('hashchange', function () {
-    if (/^#\/t\//.test(location.hash || '')) openFromHash();
+    if (/^#\/(t|v)\//.test(location.hash || '')) openFromHash();
   });
 
   /* تسجيل عامل الخدمة: شرط المتصفح لتثبيت الموقع كتطبيق. لا يخزّن شيئًا. */

@@ -685,3 +685,38 @@ body.has-player .card-next { display: inline-flex; }
   .pl-seek { gap: 6px; }
   .pl-time { min-width: 34px; font-size: .72rem; }
 }
+
+/* ---------- video ---------- */
+.card.is-video { padding-top: 12px; }
+.card-thumb {
+  width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 10px; background: #1b1712;
+}
+.card.is-video .card-play { position: absolute; inset-inline-start: 20px; bottom: 64px; background: rgba(0,0,0,.55); color: #fff; }
+
+.vmodal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
+.vmodal[hidden] { display: none; }
+.vmodal-back { position: absolute; inset: 0; background: rgba(12, 10, 8, .72); backdrop-filter: blur(6px); }
+.vmodal-panel {
+  position: relative; z-index: 1;
+  width: min(560px, 100%); max-height: calc(100dvh - 32px);
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+}
+.vmodal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.vmodal-info { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.vmodal-title { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
+.vmodal-range { font-size: .82rem; color: var(--muted); }
+#video {
+  width: 100%; max-height: min(64dvh, 620px); background: #000;
+  border-radius: 10px; display: block;
+}
+body.has-video { overflow: hidden; }
+@media (max-width: 560px) {
+  .vmodal { padding: 8px; }
+  .vmodal-panel { padding: 10px; gap: 8px; }
+  #video { max-height: 58dvh; }
+  .card.is-video .card-play { bottom: 60px; }
+}
