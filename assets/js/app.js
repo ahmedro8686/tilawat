@@ -91,7 +91,6 @@
     { surah: 'الفرقان', number: 25, kind: 'range', from: 20, to: 44, seconds: 408, file: 'audio/furqan-20-44.mp3' },
     { surah: 'الفرقان', number: 25, kind: 'range', from: 20, to: 55, seconds: 534, file: 'audio/rec-037.m4a' },
     { surah: 'الفرقان', number: 25, kind: 'range', from: 71, to: 77, seconds: 95, file: 'audio/furqan-71-77.mp3' },
-    { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, seconds: 310, file: 'audio/shuara-69-104.mp3' },
     { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, seconds: 314, file: 'audio/rec-002.m4a' },
     { surah: 'النمل', number: 27, kind: 'verse', from: 45, seconds: 475, file: 'audio/rec-085.m4a' },
     { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, seconds: 307, file: 'audio/naml-54-64.mp3' },
@@ -174,7 +173,7 @@
   ];
 
   var ADHAN = [
-    { title: 'أذان', note: '٢٩ مارس', seconds: 238, file: 'audio/adhan-isha.m4a' },
+    { title: 'أذان', note: '', seconds: 238, file: 'audio/adhan-isha.m4a' },
     { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' }
   ];
 
