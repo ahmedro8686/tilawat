@@ -306,6 +306,21 @@ var FULL = [
     { surah: 'القيامة', number: 75, kind: 'surah', seconds: 252, file: 'audio/s075-1-40.mp3' },
     { surah: 'الانفطار', number: 82, kind: 'surah', seconds: 117, file: 'audio/s082-1-19.mp3' },
     { surah: 'البروج', number: 85, kind: 'surah', seconds: 243, file: 'audio/s085-1-22.mp3' },
+    { surah: 'الطارق', number: 86, kind: 'surah', seconds: 97, file: 'audio/s086-1-17.mp3' },
+    { surah: 'الفجر', number: 89, kind: 'surah', seconds: 222, file: 'audio/s089-1-30.mp3' },
+    { surah: 'البلد', number: 90, kind: 'surah', seconds: 113, file: 'audio/s090-1-20.mp3' },
+    { surah: 'الضحى', number: 93, kind: 'surah', seconds: 67, file: 'audio/s093-1-11.mp3' },
+    { surah: 'الشرح', number: 94, kind: 'surah', seconds: 37, file: 'audio/s094-1-8.mp3' },
+    { surah: 'التين', number: 95, kind: 'surah', seconds: 51, file: 'audio/s095-1-8.mp3' },
+    { surah: 'القدر', number: 97, kind: 'surah', seconds: 40, file: 'audio/s097-1-5.mp3' },
+    { surah: 'القارعة', number: 101, kind: 'surah', seconds: 58, file: 'audio/s101-1-11.mp3' },
+    { surah: 'التكاثر', number: 102, kind: 'surah', seconds: 52, file: 'audio/s102-1-8.mp3' },
+    { surah: 'قريش', number: 106, kind: 'surah', seconds: 30, file: 'audio/s106-1-4.mp3' },
+    { surah: 'الماعون', number: 107, kind: 'surah', seconds: 40, file: 'audio/s107-1-7.mp3' },
+    { surah: 'الكوثر', number: 108, kind: 'surah', seconds: 18, file: 'audio/s108-1-3.mp3' },
+    { surah: 'الكافرون', number: 109, kind: 'surah', seconds: 36, file: 'audio/s109-1-6.mp3' },
+    { surah: 'النصر', number: 110, kind: 'surah', seconds: 28, file: 'audio/s110-1-3.mp3' },
+    { surah: 'الإخلاص', number: 112, kind: 'surah', seconds: 16, file: 'audio/s112-1-4.mp3' },
   ];
 
     // البلايستات: كل بلايست له اسم وعنوان، وإما قائمة تلاوات أو رسالة «قريبًا».
