@@ -1,3 +1,6 @@
+/* لا بد أن يتغلّب [hidden] على display المضبوط في التنسيق */
+[hidden] { display: none !important; }
+
 /* ---------- المصحف ---------- */
 .mf-main { padding-block: clamp(28px, 5vw, 52px) 64px; }
 
