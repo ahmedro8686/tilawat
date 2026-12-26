@@ -154,7 +154,7 @@
     { surah: 'القصص', number: 28, kind: 'range', from: 30, to: 50, seconds: 493, file: 'audio/rec-003.m4a' },
     { surah: 'القصص', number: 28, kind: 'range', from: 56, to: 68, seconds: 256, file: 'audio/rec-046.m4a' },
     { surah: 'القصص', number: 28, kind: 'range', from: 76, to: 88, seconds: 393, file: 'audio/s028-76-88.mp3' },
-    { surah: 'العنكبوت', number: 29, kind: 'surah', seconds: 256, file: 'audio/rec-024.m4a' },
+    { surah: 'العنكبوت', number: 29, kind: 'verse', from: 1, seconds: 256, file: 'audio/rec-024.m4a' },
     { surah: 'العنكبوت', number: 29, kind: 'verse', from: 44, seconds: 581, file: 'audio/rec-036.m4a' },
     { surah: 'الروم', number: 30, kind: 'range', from: 1, to: 23, seconds: 393, file: 'audio/s030-1-23.mp3' },
     { surah: 'الروم', number: 30, kind: 'verse', from: 33, seconds: 275, file: 'audio/s030-33.mp3' },
