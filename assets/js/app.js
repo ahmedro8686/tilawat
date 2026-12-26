@@ -7,245 +7,245 @@
 
   // مرتّبة بترتيب المصحف. لكل تلاوة: اسم السورة، ورقمها، ونطاق الآيات، ومدتها بالثواني، وملفها.
   var TRACKS = [
-    { surah: 'البقرة', number: 2, kind: 'range', from: 124, to: 138, seconds: 395, file: 'audio/s002-124-138.mp3' },
-    { surah: 'البقرة', number: 2, kind: 'range', from: 142, to: 173, seconds: 835, file: 'audio/s002-142-173.mp3' },
-    { surah: 'البقرة', number: 2, kind: 'range', from: 238, to: 251, seconds: 465, file: 'audio/s002-238-251.mp3' },
-    { surah: 'البقرة', number: 2, kind: 'verse', from: 253, seconds: 328, file: 'audio/rec-075.m4a' },
-    { surah: 'البقرة', number: 2, kind: 'range', from: 253, to: 259, seconds: 351, file: 'audio/s002-253-259.mp3' },
-    { surah: 'البقرة', number: 2, kind: 'range', from: 260, to: 284, seconds: 851, file: 'audio/s002-260-284.mp3' },
-    { surah: 'آل عمران', number: 3, kind: 'range', from: 1, to: 41, seconds: 952, file: 'audio/s003-1-41.mp3' },
-    { surah: 'آل عمران', number: 3, kind: 'verse', from: 14, seconds: 429, file: 'audio/rec-076.m4a' },
-    { surah: 'آل عمران', number: 3, kind: 'verse', from: 77, seconds: 256, file: 'audio/rec-060.m4a' },
-    { surah: 'آل عمران', number: 3, kind: 'range', from: 92, to: 107, seconds: 393, file: 'audio/s003-92-107.mp3' },
-    { surah: 'آل عمران', number: 3, kind: 'range', from: 109, to: 152, seconds: 1007, file: 'audio/s003-109-152.mp3' },
-    { surah: 'آل عمران', number: 3, kind: 'verse', from: 129, seconds: 215, file: 'audio/rec-065.m4a' },
-    { surah: 'آل عمران', number: 3, kind: 'verse', from: 139, seconds: 221, file: 'audio/rec-084.m4a' },
-    { surah: 'آل عمران', number: 3, kind: 'range', from: 185, to: 195, seconds: 374, file: 'audio/rec-079.m4a' },
-    { surah: 'النساء', number: 4, kind: 'verse', from: 44, seconds: 332, file: 'audio/rec-066.m4a' },
-    { surah: 'النساء', number: 4, kind: 'range', from: 49, to: 63, seconds: 392, file: 'audio/nisa-49-63.m4a' },
-    { surah: 'النساء', number: 4, kind: 'range', from: 64, to: 76, seconds: 276, file: 'audio/rec-039.m4a' },
-    { surah: 'النساء', number: 4, kind: 'verse', from: 74, seconds: 436, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a19.mp3' },
-    { surah: 'النساء', number: 4, kind: 'verse', from: 105, seconds: 423, file: 'audio/rec-068.m4a' },
-    { surah: 'النساء', number: 4, kind: 'range', from: 105, to: 113, seconds: 226, file: 'audio/nisa-105-113.mp3' },
-    { surah: 'النساء', number: 4, kind: 'range', from: 105, to: 122, seconds: 447, file: 'audio/rec-040.m4a' },
-    { surah: 'النساء', number: 4, kind: 'verse', from: 105, seconds: 403, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a17.mp3' },
-    { surah: 'المائدة', number: 5, kind: 'verse', from: 1, seconds: 269, file: 'audio/rec-035.m4a' },
-    { surah: 'المائدة', number: 5, kind: 'range', from: 14, to: 19, seconds: 314, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a07.mp3' },
-    { surah: 'المائدة', number: 5, kind: 'verse', from: 17, seconds: 857, file: 'audio/s005-17.mp3' },
-    { surah: 'المائدة', number: 5, kind: 'range', from: 18, to: 32, seconds: 494, file: 'audio/maidah-18-32.mp3' },
-    { surah: 'المائدة', number: 5, kind: 'range', from: 67, to: 81, seconds: 461, file: 'audio/maidah-67-81.mp3' },
-    { surah: 'المائدة', number: 5, kind: 'verse', from: 89, seconds: 450, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a21.mp3' },
-    { surah: 'الأنعام', number: 6, kind: 'verse', from: 12, seconds: 439, file: 'audio/rec-078.m4a' },
-    { surah: 'الأنعام', number: 6, kind: 'range', from: 12, to: 28, seconds: 349, file: 'audio/anam-12-28.mp3' },
-    { surah: 'الأنعام', number: 6, kind: 'verse', from: 12, seconds: 536, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a05.mp3' },
-    { surah: 'الأنعام', number: 6, kind: 'range', from: 30, to: 49, seconds: 461, file: 'audio/rec-016.m4a' },
-    { surah: 'الأنعام', number: 6, kind: 'verse', from: 59, seconds: 417, file: 'audio/rec-092.m4a' },
-    { surah: 'الأنعام', number: 6, kind: 'range', from: 59, to: 73, seconds: 452, file: 'audio/anam-59-73.mp3' },
-    { surah: 'الأنعام', number: 6, kind: 'range', from: 93, to: 108, seconds: 461, file: 'audio/anam-93-108.mp3' },
-    { surah: 'الأنعام', number: 6, kind: 'verse', from: 159, seconds: 251, file: 'audio/rec-070.m4a' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 1, to: 10, seconds: 168, file: 'audio/rec-021.m4a' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 25, to: 42, seconds: 529, file: 'audio/rec-014.m4a' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 37, to: 51, seconds: 495, file: 'audio/araf-37-51.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 40, to: 53, seconds: 399, file: 'audio/araf-40-53.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'verse', from: 40, seconds: 456, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a16.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 50, to: 57, seconds: 324, file: 'audio/araf-50-57.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 85, to: 99, seconds: 382, file: 'audio/s007-85-99.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 142, to: 156, seconds: 734, file: 'audio/s007-142-156.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'verse', from: 163, seconds: 351, file: 'audio/rec-090.m4a' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 163, to: 195, seconds: 787, file: 'audio/s007-163-195.mp3' },
-    { surah: 'الأعراف', number: 7, kind: 'verse', from: 175, seconds: 573, file: 'audio/rec-089.m4a' },
-    { surah: 'الأعراف', number: 7, kind: 'range', from: 179, to: 188, seconds: 268, file: 'audio/araf-179-188.mp3' },
-    { surah: 'الأنفال', number: 8, kind: 'range', from: 45, to: 48, seconds: 98, file: 'audio/s008-45-48.mp3' },
-    { surah: 'التوبة', number: 9, kind: 'range', from: 34, to: 43, seconds: 390, file: 'audio/tawbah-34-43.mp3' },
-    { surah: 'التوبة', number: 9, kind: 'range', from: 34, to: 51, seconds: 546, file: 'audio/s009-34-51.mp3' },
-    { surah: 'التوبة', number: 9, kind: 'verse', from: 36, seconds: 220, file: 'audio/rec-013.m4a' },
-    { surah: 'التوبة', number: 9, kind: 'verse', from: 38, seconds: 128, file: 'audio/rec-057.m4a' },
-    { surah: 'التوبة', number: 9, kind: 'verse', from: 49, seconds: 324, file: 'audio/s009-49.mp3' },
-    { surah: 'التوبة', number: 9, kind: 'range', from: 73, to: 89, seconds: 413, file: 'audio/rec-096.m4a' },
-    { surah: 'التوبة', number: 9, kind: 'verse', from: 111, seconds: 196, file: 'audio/rec-012.m4a' },
-    { surah: 'التوبة', number: 9, kind: 'verse', from: 111, seconds: 414, file: 'audio/rec-069.m4a' },
-    { surah: 'التوبة', number: 9, kind: 'range', from: 122, to: 129, seconds: 260, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a11.mp3' },
-    { surah: 'التوبة', number: 9, kind: 'verse', from: 123, seconds: 165, file: 'audio/rec-097.m4a' },
-    { surah: 'يونس', number: 10, kind: 'verse', from: 6, seconds: 269, file: 'audio/rec-072.m4a' },
-    { surah: 'يونس', number: 10, kind: 'range', from: 17, to: 33, seconds: 631, file: 'audio/yunus-17-33.mp3' },
-    { surah: 'يونس', number: 10, kind: 'range', from: 26, to: 57, seconds: 695, file: 'audio/s010-26-57.mp3' },
-    { surah: 'يونس', number: 10, kind: 'range', from: 31, to: 47, seconds: 476, file: 'audio/yunus-31-47.m4a' },
-    { surah: 'يونس', number: 10, kind: 'verse', from: 44, seconds: 189, file: 'audio/s010-44.mp3' },
-    { surah: 'يونس', number: 10, kind: 'range', from: 88, to: 109, seconds: 504, file: 'audio/rec-011.m4a' },
-    { surah: 'هود', number: 11, kind: 'verse', from: 25, seconds: 444, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a04.mp3' },
-    { surah: 'هود', number: 11, kind: 'verse', from: 36, seconds: 330, file: 'audio/rec-082.m4a' },
-    { surah: 'هود', number: 11, kind: 'verse', from: 36, seconds: 325, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a22.mp3' },
-    { surah: 'هود', number: 11, kind: 'range', from: 96, to: 109, seconds: 289, file: 'audio/hud-96-109.mp3' },
-    { surah: 'هود', number: 11, kind: 'range', from: 96, to: 123, seconds: 546, file: 'audio/s011-96-123.mp3' },
-    { surah: 'هود', number: 11, kind: 'verse', from: 100, seconds: 361, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a10.mp3' },
-    { surah: 'هود', number: 11, kind: 'range', from: 110, to: 117, seconds: 166, file: 'audio/hud-110-117.mp3' },
-    { surah: 'يوسف', number: 12, kind: 'range', from: 15, to: 38, seconds: 391, file: 'audio/s012-15-38.mp3' },
-    { surah: 'يوسف', number: 12, kind: 'verse', from: 21, seconds: 216, file: 'audio/rec-062.m4a' },
-    { surah: 'يوسف', number: 12, kind: 'verse', from: 30, seconds: 254, file: 'audio/rec-063.m4a' },
-    { surah: 'يوسف', number: 12, kind: 'range', from: 50, to: 87, seconds: 867, file: 'audio/s012-50-87.mp3' },
-    { surah: 'يوسف', number: 12, kind: 'verse', from: 69, seconds: 451, file: 'audio/rec-093.m4a' },
-    { surah: 'يوسف', number: 12, kind: 'range', from: 88, to: 111, seconds: 539, file: 'audio/s012-88-111.mp3' },
-    { surah: 'إبراهيم', number: 14, kind: 'verse', from: 13, seconds: 383, file: 'audio/rec-083.m4a' },
-    { surah: 'إبراهيم', number: 14, kind: 'verse', from: 19, seconds: 353, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a15.mp3' },
-    { surah: 'إبراهيم', number: 14, kind: 'range', from: 28, to: 41, seconds: 331, file: 'audio/ibrahim-28-41.mp3' },
-    { surah: 'إبراهيم', number: 14, kind: 'range', from: 32, to: 52, seconds: 501, file: 'audio/rec-005.m4a' },
-    { surah: 'إبراهيم', number: 14, kind: 'range', from: 35, to: 41, seconds: 138, file: 'audio/rec-049.m4a' },
-    { surah: 'إبراهيم', number: 14, kind: 'verse', from: 35, seconds: 456, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a14.mp3' },
-    { surah: 'إبراهيم', number: 14, kind: 'range', from: 42, to: 52, seconds: 255, file: 'audio/ibrahim-42-52.mp3' },
-    { surah: 'النحل', number: 16, kind: 'verse', from: 90, seconds: 318, file: 'audio/rec-045.m4a' },
-    { surah: 'النحل', number: 16, kind: 'range', from: 45, to: 67, seconds: 374, file: 'audio/rec-004.m4a' },
-    { surah: 'النحل', number: 16, kind: 'range', from: 80, to: 92, seconds: 322, file: 'audio/rec-026.m4a' },
-    { surah: 'النحل', number: 16, kind: 'verse', from: 118, seconds: 194, file: 'audio/s016-118.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'verse', from: 1, seconds: 365, file: 'audio/s017-1.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 9, to: 24, seconds: 346, file: 'audio/isra-9-24.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 9, to: 27, seconds: 389, file: 'audio/isra-9-27.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 18, to: 60, seconds: 732, file: 'audio/s017-18-60.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'verse', from: 22, seconds: 385, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a20.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 59, to: 77, seconds: 372, file: 'audio/s017-59-77.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 61, to: 104, seconds: 757, file: 'audio/s017-61-104.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 70, to: 85, seconds: 273, file: 'audio/isra-70-85.mp3' },
-    { surah: 'الإسراء', number: 17, kind: 'range', from: 70, to: 96, seconds: 434, file: 'audio/isra-70-96.mp3' },
-    { surah: 'الكهف', number: 18, kind: 'verse', from: 61, seconds: 381, file: 'audio/rec-034.m4a' },
-    { surah: 'الكهف', number: 18, kind: 'range', from: 30, to: 44, seconds: 304, file: 'audio/kahf-30-44.mp3' },
-    { surah: 'الكهف', number: 18, kind: 'verse', from: 32, seconds: 389, file: 'audio/rec-091.m4a' },
-    { surah: 'الكهف', number: 18, kind: 'range', from: 45, to: 54, seconds: 273, file: 'audio/kahf-45-54.mp3' },
-    { surah: 'الكهف', number: 18, kind: 'range', from: 57, to: 73, seconds: 261, file: 'audio/rec-051.m4a' },
-    { surah: 'الكهف', number: 18, kind: 'range', from: 103, to: 110, seconds: 157, file: 'audio/rec-020.m4a' },
-    { surah: 'مريم', number: 19, kind: 'range', from: 16, to: 50, seconds: 516, file: 'audio/maryam-16-50.mp3' },
-    { surah: 'مريم', number: 19, kind: 'range', from: 41, to: 64, seconds: 373, file: 'audio/s019-41-64.mp3' },
-    { surah: 'مريم', number: 19, kind: 'range', from: 59, to: 76, seconds: 274, file: 'audio/maryam-59-76.mp3' },
-    { surah: 'مريم', number: 19, kind: 'range', from: 61, to: 98, seconds: 528, file: 'audio/maryam-61-98.mp3' },
-    { surah: 'طه', number: 20, kind: 'range', from: 77, to: 114, seconds: 581, file: 'audio/rec-043.m4a' },
-    { surah: 'طه', number: 20, kind: 'range', from: 1, to: 48, seconds: 410, file: 'audio/s020-1-48.mp3' },
-    { surah: 'طه', number: 20, kind: 'verse', from: 77, seconds: 408, file: 'audio/rec-088.m4a' },
-    { surah: 'طه', number: 20, kind: 'range', from: 112, to: 135, seconds: 451, file: 'audio/taha-112-135.mp3' },
-    { surah: 'الأنبياء', number: 21, kind: 'range', from: 1, to: 24, seconds: 365, file: 'audio/anbiya-1-24.mp3' },
-    { surah: 'الأنبياء', number: 21, kind: 'range', from: 1, to: 35, seconds: 494, file: 'audio/rec-015.m4a' },
-    { surah: 'الأنبياء', number: 21, kind: 'verse', from: 51, seconds: 257, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a02.mp3' },
-    { surah: 'الأنبياء', number: 21, kind: 'range', from: 83, to: 112, seconds: 537, file: 'audio/rec-042.m4a' },
-    { surah: 'الأنبياء', number: 21, kind: 'range', from: 87, to: 94, seconds: 156, file: 'audio/anbiya-87-94.mp3' },
-    { surah: 'الأنبياء', number: 21, kind: 'range', from: 94, to: 112, seconds: 371, file: 'audio/anbiya-94-112.mp3' },
-    { surah: 'الأنبياء', number: 21, kind: 'range', from: 95, to: 104, seconds: 225, file: 'audio/anbiya-95-104.mp3' },
-    { surah: 'الحج', number: 22, kind: 'range', from: 5, to: 13, seconds: 241, file: 'audio/rec-001.m4a' },
-    { surah: 'الحج', number: 22, kind: 'verse', from: 38, seconds: 190, file: 'audio/s022-38.mp3' },
-    { surah: 'المؤمنون', number: 23, kind: 'verse', from: 91, seconds: 395, file: 'audio/rec-008.m4a' },
-    { surah: 'المؤمنون', number: 23, kind: 'verse', from: 74, seconds: 337, file: 'audio/rec-048.m4a' },
-    { surah: 'المؤمنون', number: 23, kind: 'verse', from: 23, seconds: 502, file: 'audio/rec-087.m4a' },
-    { surah: 'المؤمنون', number: 23, kind: 'range', from: 97, to: 111, seconds: 281, file: 'audio/muminun-97-111.mp3' },
-    { surah: 'النور', number: 24, kind: 'range', from: 1, to: 20, seconds: 379, file: 'audio/s024-1-20.mp3' },
-    { surah: 'النور', number: 24, kind: 'range', from: 34, to: 46, seconds: 438, file: 'audio/nur-34-46.mp3' },
-    { surah: 'النور', number: 24, kind: 'verse', from: 34, seconds: 418, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a23.mp3' },
-    { surah: 'الفرقان', number: 25, kind: 'range', from: 1, to: 19, seconds: 494, file: 'audio/furqan-1-19.mp3' },
-    { surah: 'الفرقان', number: 25, kind: 'range', from: 20, to: 44, seconds: 408, file: 'audio/furqan-20-44.mp3' },
-    { surah: 'الفرقان', number: 25, kind: 'range', from: 20, to: 55, seconds: 534, file: 'audio/rec-037.m4a' },
-    { surah: 'الفرقان', number: 25, kind: 'range', from: 45, to: 77, seconds: 503, file: 'audio/s025-45-77.mp3' },
-    { surah: 'الفرقان', number: 25, kind: 'range', from: 71, to: 77, seconds: 95, file: 'audio/furqan-71-77.mp3' },
-    { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, seconds: 314, file: 'audio/rec-002.m4a' },
-    { surah: 'الشعراء', number: 26, kind: 'verse', from: 69, seconds: 420, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a06.mp3' },
-    { surah: 'الشعراء', number: 26, kind: 'range', from: 176, to: 227, seconds: 420, file: 'audio/s026-176-227.mp3' },
-    { surah: 'النمل', number: 27, kind: 'verse', from: 45, seconds: 475, file: 'audio/rec-085.m4a' },
-    { surah: 'النمل', number: 27, kind: 'range', from: 45, to: 64, seconds: 438, file: 'audio/s027-45-64.mp3' },
-    { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, seconds: 307, file: 'audio/naml-54-64.mp3' },
-    { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, seconds: 308, file: 'audio/rec-038.m4a' },
-    { surah: 'النمل', number: 27, kind: 'range', from: 65, to: 93, seconds: 418, file: 'audio/s027-65-93.mp3' },
-    { surah: 'النمل', number: 27, kind: 'range', from: 87, to: 93, seconds: 158, file: 'audio/naml-87-93.mp3' },
-    { surah: 'القصص', number: 28, kind: 'range', from: 1, to: 20, seconds: 425, file: 'audio/s028-1-20.mp3' },
-    { surah: 'القصص', number: 28, kind: 'range', from: 1, to: 50, seconds: 1063, file: 'audio/s028-1-50.mp3' },
-    { surah: 'القصص', number: 28, kind: 'range', from: 30, to: 50, seconds: 493, file: 'audio/rec-003.m4a' },
-    { surah: 'القصص', number: 28, kind: 'range', from: 56, to: 68, seconds: 256, file: 'audio/rec-046.m4a' },
-    { surah: 'القصص', number: 28, kind: 'range', from: 76, to: 88, seconds: 393, file: 'audio/s028-76-88.mp3' },
-    { surah: 'العنكبوت', number: 29, kind: 'verse', from: 1, seconds: 256, file: 'audio/rec-024.m4a' },
-    { surah: 'العنكبوت', number: 29, kind: 'verse', from: 44, seconds: 581, file: 'audio/rec-036.m4a' },
-    { surah: 'الروم', number: 30, kind: 'range', from: 1, to: 23, seconds: 393, file: 'audio/s030-1-23.mp3' },
-    { surah: 'الروم', number: 30, kind: 'verse', from: 33, seconds: 275, file: 'audio/s030-33.mp3' },
-    { surah: 'الروم', number: 30, kind: 'range', from: 41, to: 50, seconds: 220, file: 'audio/rum-41-50.mp3' },
-    { surah: 'الروم', number: 30, kind: 'range', from: 41, to: 60, seconds: 464, file: 'audio/s030-41-60.mp3' },
-    { surah: 'الروم', number: 30, kind: 'range', from: 50, to: 60, seconds: 204, file: 'audio/rum-50-60.mp3' },
-    { surah: 'لقمان', number: 31, kind: 'range', from: 22, to: 34, seconds: 305, file: 'audio/luqman-22-34.mp3' },
-    { surah: 'لقمان', number: 31, kind: 'verse', from: 26, seconds: 233, file: 'audio/rec-061.m4a' },
-    { surah: 'الأحزاب', number: 33, kind: 'verse', from: 23, seconds: 254, file: 'audio/rec-081.m4a' },
-    { surah: 'الأحزاب', number: 33, kind: 'range', from: 59, to: 73, seconds: 309, file: 'audio/ahzab-59-73.mp3' },
-    { surah: 'الأحزاب', number: 33, kind: 'range', from: 59, to: 73, seconds: 265, file: 'audio/rec-007.m4a' },
-    { surah: 'سبأ', number: 34, kind: 'range', from: 1, to: 42, seconds: 890, file: 'audio/rec-033.m4a' },
-    { surah: 'سبأ', number: 34, kind: 'verse', from: 10, seconds: 283, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a03.mp3' },
-    { surah: 'فاطر', number: 35, kind: 'verse', from: 1, seconds: 532, file: 'audio/rec-019.m4a' },
-    { surah: 'فاطر', number: 35, kind: 'range', from: 1, to: 10, seconds: 259, file: 'audio/fatir-1-10.mp3' },
-    { surah: 'فاطر', number: 35, kind: 'verse', from: 9, seconds: 301, file: 'audio/rec-050.m4a' },
-    { surah: 'فاطر', number: 35, kind: 'range', from: 11, to: 18, seconds: 242, file: 'audio/fatir-11-18.mp3' },
-    { surah: 'فاطر', number: 35, kind: 'range', from: 19, to: 28, seconds: 173, file: 'audio/fatir-19-28.mp3' },
-    { surah: 'فاطر', number: 35, kind: 'range', from: 29, to: 45, seconds: 511, file: 'audio/fatir-29-45.mp3' },
-    { surah: 'يس', number: 36, kind: 'range', from: 18, to: 40, seconds: 379, file: 'audio/yasin-18-40.mp3' },
-    { surah: 'يس', number: 36, kind: 'verse', from: 36, seconds: 282, file: 'audio/rec-027.m4a' },
-    { surah: 'يس', number: 36, kind: 'verse', from: 36, seconds: 488, file: 'audio/rec-077.m4a' },
-    { surah: 'يس', number: 36, kind: 'range', from: 36, to: 70, seconds: 480, file: 'audio/yasin-36-70.mp3' },
-    { surah: 'يس', number: 36, kind: 'range', from: 68, to: 83, seconds: 250, file: 'audio/s036-68-83.mp3' },
-    { surah: 'يس', number: 36, kind: 'verse', from: 77, seconds: 111, file: 'audio/rec-059.m4a' },
-    { surah: 'الصافات', number: 37, kind: 'range', from: 39, to: 182, seconds: 1063, file: 'audio/saffat-39-182.mp3' },
-    { surah: 'الصافات', number: 37, kind: 'range', from: 123, to: 182, seconds: 494, file: 'audio/saffat-123-182.mp3' },
-    { surah: 'الصافات', number: 37, kind: 'verse', from: 123, seconds: 524, file: 'audio/rec-a12.mp3' },
-    { surah: 'ص', number: 38, kind: 'verse', from: 27, seconds: 515, file: 'audio/rec-094.m4a' },
-    { surah: 'ص', number: 38, kind: 'range', from: 27, to: 44, seconds: 274, file: 'audio/sad-27-44.mp3' },
-    { surah: 'ص', number: 38, kind: 'verse', from: 30, seconds: 200, file: 'audio/rec-055.m4a' },
-    { surah: 'ص', number: 38, kind: 'range', from: 45, to: 64, seconds: 253, file: 'audio/sad-45-64.mp3' },
-    { surah: 'الزمر', number: 39, kind: 'range', from: 8, to: 26, seconds: 504, file: 'audio/zumar-8-26.mp3' },
-    { surah: 'الزمر', number: 39, kind: 'verse', from: 22, seconds: 430, file: 'audio/rec-a13.mp3' },
-    { surah: 'الزمر', number: 39, kind: 'range', from: 27, to: 46, seconds: 376, file: 'audio/s039-27-46.mp3' },
-    { surah: 'الزمر', number: 39, kind: 'verse', from: 60, seconds: 328, file: 'audio/rec-095.m4a' },
-    { surah: 'الزمر', number: 39, kind: 'range', from: 68, to: 75, seconds: 238, file: 'audio/zumar-68-75.mp3' },
-    { surah: 'غافر', number: 40, kind: 'verse', from: 1, seconds: 525, file: 'audio/rec-047.m4a' },
-    { surah: 'غافر', number: 40, kind: 'range', from: 1, to: 20, seconds: 476, file: 'audio/ghafir-1-20.mp3' },
-    { surah: 'غافر', number: 40, kind: 'verse', from: 1, seconds: 448, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a08.mp3' },
-    { surah: 'غافر', number: 40, kind: 'verse', from: 13, seconds: 475, file: 'audio/s040-13.mp3' },
-    { surah: 'غافر', number: 40, kind: 'verse', from: 30, seconds: 459, file: 'audio/s040-30.mp3' },
-    { surah: 'غافر', number: 40, kind: 'range', from: 36, to: 51, seconds: 380, file: 'audio/s040-36-51.mp3' },
-    { surah: 'غافر', number: 40, kind: 'range', from: 58, to: 77, seconds: 381, file: 'audio/rec-029.m4a' },
-    { surah: 'فصلت', number: 41, kind: 'verse', from: 19, seconds: 248, file: 'audio/rec-052.m4a' },
-    { surah: 'فصلت', number: 41, kind: 'range', from: 19, to: 36, seconds: 370, file: 'audio/fussilat-19-36.mp3' },
-    { surah: 'فصلت', number: 41, kind: 'verse', from: 19, seconds: 371, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a25.mp3' },
-    { surah: 'فصلت', number: 41, kind: 'range', from: 39, to: 54, seconds: 496, file: 'audio/fussilat-39-54-b.mp3' },
-    { surah: 'فصلت', number: 41, kind: 'range', from: 45, to: 51, seconds: 174, file: 'audio/fussilat-45-51.mp3' },
-    { surah: 'الشورى', number: 42, kind: 'verse', from: 7, seconds: 1144, file: 'audio/s042-7.mp3' },
-    { surah: 'الشورى', number: 42, kind: 'range', from: 17, to: 31, seconds: 325, file: 'audio/rec-017.m4a' },
-    { surah: 'الشورى', number: 42, kind: 'verse', from: 17, seconds: 483, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a18.mp3' },
-    { surah: 'الشورى', number: 42, kind: 'range', from: 47, to: 53, seconds: 198, file: 'audio/rec-009.m4a' },
-    { surah: 'الزخرف', number: 43, kind: 'verse', from: 57, seconds: 484, file: 'audio/rec-086.m4a' },
-    { surah: 'الزخرف', number: 43, kind: 'range', from: 57, to: 89, seconds: 525, file: 'audio/s043-57-89.mp3' },
-    { surah: 'الزخرف', number: 43, kind: 'verse', from: 57, seconds: 506, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a24.mp3' },
-    { surah: 'الدخان', number: 44, kind: 'range', from: 1, to: 16, seconds: 169, file: 'audio/rec-022.m4a' },
-    { surah: 'الدخان', number: 44, kind: 'range', from: 38, to: 59, seconds: 210, file: 'audio/dukhan-38-59.mp3' },
-    { surah: 'الجاثية', number: 45, kind: 'range', from: 1, to: 26, seconds: 478, file: 'audio/rec-028.m4a' },
-    { surah: 'الجاثية', number: 45, kind: 'range', from: 12, to: 27, seconds: 352, file: 'audio/jathiya-12-27.mp3' },
-    { surah: 'الجاثية', number: 45, kind: 'range', from: 12, to: 36, seconds: 481, file: 'audio/s045-12-36.mp3' },
-    { surah: 'الجاثية', number: 45, kind: 'verse', from: 27, seconds: 208, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a09.mp3' },
-    { surah: 'الأحقاف', number: 46, kind: 'range', from: 21, to: 35, seconds: 376, file: 'audio/rec-018.m4a' },
-    { surah: 'الفتح', number: 48, kind: 'range', from: 27, to: 29, seconds: 148, file: 'audio/fath-27-29.mp3' },
-    { surah: 'ق', number: 50, kind: 'verse', from: 1, seconds: 532, file: 'audio/rec-030.m4a' },
-    { surah: 'ق', number: 50, kind: 'range', from: 1, to: 35, seconds: 562, file: 'audio/qaf-1-35.m4a' },
-    { surah: 'الذاريات', number: 51, kind: 'range', from: 1, to: 37, seconds: 298, file: 'audio/rec-074.m4a' },
-    { surah: 'الذاريات', number: 51, kind: 'verse', from: 46, seconds: 165, file: 'audio/s051-46.mp3' },
-    { surah: 'النجم', number: 53, kind: 'range', from: 1, to: 40, seconds: 378, file: 'audio/s053-1-40.mp3' },
-    { surah: 'النجم', number: 53, kind: 'verse', from: 1, seconds: 376, file: 'audio/s053-1.mp3' },
-    { surah: 'النجم', number: 53, kind: 'verse', from: 26, seconds: 196, file: 'audio/rec-064.m4a' },
-    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 25, seconds: 201, file: 'audio/rahman-1-25.mp3' },
-    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 28, seconds: 249, file: 'audio/rec-023.m4a' },
-    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 47, seconds: 469, file: 'audio/rec-032.m4a' },
-    { surah: 'الرحمن', number: 55, kind: 'range', from: 26, to: 46, seconds: 236, file: 'audio/rahman-26-46.mp3' },
-    { surah: 'الواقعة', number: 56, kind: 'range', from: 41, to: 74, seconds: 338, file: 'audio/waqia-41-74.mp3' },
-    { surah: 'الواقعة', number: 56, kind: 'range', from: 63, to: 96, seconds: 253, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a01.mp3' },
-    { surah: 'الواقعة', number: 56, kind: 'range', from: 75, to: 96, seconds: 229, file: 'audio/waqia-75-96.mp3' },
-    { surah: 'الواقعة', number: 56, kind: 'verse', from: 89, seconds: 211, file: 'audio/rec-044.m4a' },
-    { surah: 'الحديد', number: 57, kind: 'range', from: 11, to: 17, seconds: 235, file: 'audio/hadid-11-17.mp3' },
-    { surah: 'الحديد', number: 57, kind: 'range', from: 11, to: 19, seconds: 291, file: 'audio/rec-080.m4a' },
-    { surah: 'الحديد', number: 57, kind: 'verse', from: 16, seconds: 214, file: 'audio/rec-010.m4a' },
-    { surah: 'الحديد', number: 57, kind: 'verse', from: 16, seconds: 219, file: 'audio/rec-067.m4a' },
-    { surah: 'الحديد', number: 57, kind: 'range', from: 18, to: 24, seconds: 285, file: 'audio/hadid-18-24.mp3' },
-    { surah: 'الحديد', number: 57, kind: 'verse', from: 20, seconds: 161, file: 'audio/rec-073.m4a' },
-    { surah: 'التحريم', number: 66, kind: 'range', from: 6, to: 12, seconds: 231, file: 'audio/tahrim-6-12.mp3' },
-    { surah: 'الحاقة', number: 69, kind: 'range', from: 1, to: 24, seconds: 196, file: 'audio/haqqah-b.mp3' },
-    { surah: 'الحاقة', number: 69, kind: 'range', from: 19, to: 37, seconds: 212, file: 'audio/haqqah-19-37.mp3' },
-    { surah: 'الحاقة', number: 69, kind: 'range', from: 25, to: 43, seconds: 130, file: 'audio/haqqah-a.mp3' },
-    { surah: 'نوح', number: 71, kind: 'range', from: 17, to: 28, seconds: 157, file: 'audio/nuh-zayed.mp3' },
-    { surah: 'النبأ', number: 78, kind: 'verse', from: 31, seconds: 131, file: 'audio/rec-071.m4a' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 124, to: 138, year: 2026, seconds: 395, file: 'audio/s002-124-138.mp3' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 142, to: 173, year: 2026, seconds: 835, file: 'audio/s002-142-173.mp3' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 238, to: 251, year: 2026, seconds: 465, file: 'audio/s002-238-251.mp3' },
+    { surah: 'البقرة', number: 2, kind: 'verse', from: 253, year: 2026, seconds: 328, file: 'audio/rec-075.m4a' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 253, to: 259, year: 2026, seconds: 351, file: 'audio/s002-253-259.mp3' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 260, to: 284, year: 2026, seconds: 851, file: 'audio/s002-260-284.mp3' },
+    { surah: 'آل عمران', number: 3, kind: 'range', from: 1, to: 41, year: 2026, seconds: 952, file: 'audio/s003-1-41.mp3' },
+    { surah: 'آل عمران', number: 3, kind: 'verse', from: 14, year: 2026, seconds: 429, file: 'audio/rec-076.m4a' },
+    { surah: 'آل عمران', number: 3, kind: 'verse', from: 77, year: 2026, seconds: 256, file: 'audio/rec-060.m4a' },
+    { surah: 'آل عمران', number: 3, kind: 'range', from: 92, to: 107, year: 2026, seconds: 393, file: 'audio/s003-92-107.mp3' },
+    { surah: 'آل عمران', number: 3, kind: 'range', from: 109, to: 152, year: 2026, seconds: 1007, file: 'audio/s003-109-152.mp3' },
+    { surah: 'آل عمران', number: 3, kind: 'verse', from: 129, year: 2026, seconds: 215, file: 'audio/rec-065.m4a' },
+    { surah: 'آل عمران', number: 3, kind: 'verse', from: 139, year: 2026, seconds: 221, file: 'audio/rec-084.m4a' },
+    { surah: 'آل عمران', number: 3, kind: 'range', from: 185, to: 195, year: 2026, seconds: 374, file: 'audio/rec-079.m4a' },
+    { surah: 'النساء', number: 4, kind: 'verse', from: 44, year: 2026, seconds: 332, file: 'audio/rec-066.m4a' },
+    { surah: 'النساء', number: 4, kind: 'range', from: 49, to: 63, year: 2026, seconds: 392, file: 'audio/nisa-49-63.m4a' },
+    { surah: 'النساء', number: 4, kind: 'range', from: 64, to: 76, year: 2026, seconds: 276, file: 'audio/rec-039.m4a' },
+    { surah: 'النساء', number: 4, kind: 'verse', from: 74, year: 2025, seconds: 436, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a19.mp3' },
+    { surah: 'النساء', number: 4, kind: 'verse', from: 105, year: 2026, seconds: 423, file: 'audio/rec-068.m4a' },
+    { surah: 'النساء', number: 4, kind: 'range', from: 105, to: 113, year: 2026, seconds: 226, file: 'audio/nisa-105-113.mp3' },
+    { surah: 'النساء', number: 4, kind: 'range', from: 105, to: 122, year: 2026, seconds: 447, file: 'audio/rec-040.m4a' },
+    { surah: 'النساء', number: 4, kind: 'verse', from: 105, year: 2025, seconds: 403, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a17.mp3' },
+    { surah: 'المائدة', number: 5, kind: 'verse', from: 1, year: 2026, seconds: 269, file: 'audio/rec-035.m4a' },
+    { surah: 'المائدة', number: 5, kind: 'range', from: 14, to: 19, year: 2025, seconds: 314, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a07.mp3' },
+    { surah: 'المائدة', number: 5, kind: 'verse', from: 17, year: 2026, seconds: 857, file: 'audio/s005-17.mp3' },
+    { surah: 'المائدة', number: 5, kind: 'range', from: 18, to: 32, year: 2026, seconds: 494, file: 'audio/maidah-18-32.mp3' },
+    { surah: 'المائدة', number: 5, kind: 'range', from: 67, to: 81, year: 2026, seconds: 461, file: 'audio/maidah-67-81.mp3' },
+    { surah: 'المائدة', number: 5, kind: 'verse', from: 89, year: 2025, seconds: 450, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a21.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'verse', from: 12, year: 2026, seconds: 439, file: 'audio/rec-078.m4a' },
+    { surah: 'الأنعام', number: 6, kind: 'range', from: 12, to: 28, year: 2026, seconds: 349, file: 'audio/anam-12-28.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'verse', from: 12, year: 2025, seconds: 536, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a05.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'range', from: 30, to: 49, year: 2026, seconds: 461, file: 'audio/rec-016.m4a' },
+    { surah: 'الأنعام', number: 6, kind: 'verse', from: 59, year: 2026, seconds: 417, file: 'audio/rec-092.m4a' },
+    { surah: 'الأنعام', number: 6, kind: 'range', from: 59, to: 73, year: 2026, seconds: 452, file: 'audio/anam-59-73.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'range', from: 93, to: 108, year: 2026, seconds: 461, file: 'audio/anam-93-108.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'verse', from: 159, year: 2026, seconds: 251, file: 'audio/rec-070.m4a' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 1, to: 10, year: 2026, seconds: 168, file: 'audio/rec-021.m4a' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 25, to: 42, year: 2026, seconds: 529, file: 'audio/rec-014.m4a' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 37, to: 51, year: 2026, seconds: 495, file: 'audio/araf-37-51.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 40, to: 53, year: 2026, seconds: 399, file: 'audio/araf-40-53.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'verse', from: 40, year: 2025, seconds: 456, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a16.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 50, to: 57, year: 2026, seconds: 324, file: 'audio/araf-50-57.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 85, to: 99, year: 2026, seconds: 382, file: 'audio/s007-85-99.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 142, to: 156, year: 2026, seconds: 734, file: 'audio/s007-142-156.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'verse', from: 163, year: 2026, seconds: 351, file: 'audio/rec-090.m4a' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 163, to: 195, year: 2026, seconds: 787, file: 'audio/s007-163-195.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'verse', from: 175, year: 2026, seconds: 573, file: 'audio/rec-089.m4a' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 179, to: 188, year: 2026, seconds: 268, file: 'audio/araf-179-188.mp3' },
+    { surah: 'الأنفال', number: 8, kind: 'range', from: 45, to: 48, year: 2026, seconds: 98, file: 'audio/s008-45-48.mp3' },
+    { surah: 'التوبة', number: 9, kind: 'range', from: 34, to: 43, year: 2026, seconds: 390, file: 'audio/tawbah-34-43.mp3' },
+    { surah: 'التوبة', number: 9, kind: 'range', from: 34, to: 51, year: 2026, seconds: 546, file: 'audio/s009-34-51.mp3' },
+    { surah: 'التوبة', number: 9, kind: 'verse', from: 36, year: 2026, seconds: 220, file: 'audio/rec-013.m4a' },
+    { surah: 'التوبة', number: 9, kind: 'verse', from: 38, year: 2026, seconds: 128, file: 'audio/rec-057.m4a' },
+    { surah: 'التوبة', number: 9, kind: 'verse', from: 49, year: 2026, seconds: 324, file: 'audio/s009-49.mp3' },
+    { surah: 'التوبة', number: 9, kind: 'range', from: 73, to: 89, year: 2026, seconds: 413, file: 'audio/rec-096.m4a' },
+    { surah: 'التوبة', number: 9, kind: 'verse', from: 111, year: 2026, seconds: 196, file: 'audio/rec-012.m4a' },
+    { surah: 'التوبة', number: 9, kind: 'verse', from: 111, year: 2026, seconds: 414, file: 'audio/rec-069.m4a' },
+    { surah: 'التوبة', number: 9, kind: 'range', from: 122, to: 129, year: 2025, seconds: 260, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a11.mp3' },
+    { surah: 'التوبة', number: 9, kind: 'verse', from: 123, year: 2026, seconds: 165, file: 'audio/rec-097.m4a' },
+    { surah: 'يونس', number: 10, kind: 'verse', from: 6, year: 2026, seconds: 269, file: 'audio/rec-072.m4a' },
+    { surah: 'يونس', number: 10, kind: 'range', from: 17, to: 33, year: 2026, seconds: 631, file: 'audio/yunus-17-33.mp3' },
+    { surah: 'يونس', number: 10, kind: 'range', from: 26, to: 57, year: 2026, seconds: 695, file: 'audio/s010-26-57.mp3' },
+    { surah: 'يونس', number: 10, kind: 'range', from: 31, to: 47, year: 2026, seconds: 476, file: 'audio/yunus-31-47.m4a' },
+    { surah: 'يونس', number: 10, kind: 'verse', from: 44, year: 2026, seconds: 189, file: 'audio/s010-44.mp3' },
+    { surah: 'يونس', number: 10, kind: 'range', from: 88, to: 109, year: 2026, seconds: 504, file: 'audio/rec-011.m4a' },
+    { surah: 'هود', number: 11, kind: 'verse', from: 25, year: 2025, seconds: 444, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a04.mp3' },
+    { surah: 'هود', number: 11, kind: 'verse', from: 36, year: 2026, seconds: 330, file: 'audio/rec-082.m4a' },
+    { surah: 'هود', number: 11, kind: 'verse', from: 36, year: 2025, seconds: 325, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a22.mp3' },
+    { surah: 'هود', number: 11, kind: 'range', from: 96, to: 109, year: 2026, seconds: 289, file: 'audio/hud-96-109.mp3' },
+    { surah: 'هود', number: 11, kind: 'range', from: 96, to: 123, year: 2026, seconds: 546, file: 'audio/s011-96-123.mp3' },
+    { surah: 'هود', number: 11, kind: 'verse', from: 100, year: 2025, seconds: 361, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a10.mp3' },
+    { surah: 'هود', number: 11, kind: 'range', from: 110, to: 117, year: 2026, seconds: 166, file: 'audio/hud-110-117.mp3' },
+    { surah: 'يوسف', number: 12, kind: 'range', from: 15, to: 38, year: 2026, seconds: 391, file: 'audio/s012-15-38.mp3' },
+    { surah: 'يوسف', number: 12, kind: 'verse', from: 21, year: 2026, seconds: 216, file: 'audio/rec-062.m4a' },
+    { surah: 'يوسف', number: 12, kind: 'verse', from: 30, year: 2026, seconds: 254, file: 'audio/rec-063.m4a' },
+    { surah: 'يوسف', number: 12, kind: 'range', from: 50, to: 87, year: 2026, seconds: 867, file: 'audio/s012-50-87.mp3' },
+    { surah: 'يوسف', number: 12, kind: 'verse', from: 69, year: 2026, seconds: 451, file: 'audio/rec-093.m4a' },
+    { surah: 'يوسف', number: 12, kind: 'range', from: 88, to: 111, year: 2026, seconds: 539, file: 'audio/s012-88-111.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'verse', from: 13, year: 2026, seconds: 383, file: 'audio/rec-083.m4a' },
+    { surah: 'إبراهيم', number: 14, kind: 'verse', from: 19, year: 2025, seconds: 353, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a15.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 28, to: 41, year: 2026, seconds: 331, file: 'audio/ibrahim-28-41.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 32, to: 52, year: 2026, seconds: 501, file: 'audio/rec-005.m4a' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 35, to: 41, year: 2026, seconds: 138, file: 'audio/rec-049.m4a' },
+    { surah: 'إبراهيم', number: 14, kind: 'verse', from: 35, year: 2025, seconds: 456, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a14.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 42, to: 52, year: 2026, seconds: 255, file: 'audio/ibrahim-42-52.mp3' },
+    { surah: 'النحل', number: 16, kind: 'verse', from: 90, year: 2026, seconds: 318, file: 'audio/rec-045.m4a' },
+    { surah: 'النحل', number: 16, kind: 'range', from: 45, to: 67, year: 2026, seconds: 374, file: 'audio/rec-004.m4a' },
+    { surah: 'النحل', number: 16, kind: 'range', from: 80, to: 92, year: 2026, seconds: 322, file: 'audio/rec-026.m4a' },
+    { surah: 'النحل', number: 16, kind: 'verse', from: 118, year: 2026, seconds: 194, file: 'audio/s016-118.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'verse', from: 1, year: 2026, seconds: 365, file: 'audio/s017-1.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 9, to: 24, year: 2026, seconds: 346, file: 'audio/isra-9-24.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 9, to: 27, year: 2026, seconds: 389, file: 'audio/isra-9-27.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 18, to: 60, year: 2026, seconds: 732, file: 'audio/s017-18-60.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'verse', from: 22, year: 2025, seconds: 385, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a20.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 59, to: 77, year: 2026, seconds: 372, file: 'audio/s017-59-77.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 61, to: 104, year: 2026, seconds: 757, file: 'audio/s017-61-104.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 70, to: 85, year: 2026, seconds: 273, file: 'audio/isra-70-85.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 70, to: 96, year: 2026, seconds: 434, file: 'audio/isra-70-96.mp3' },
+    { surah: 'الكهف', number: 18, kind: 'verse', from: 61, year: 2026, seconds: 381, file: 'audio/rec-034.m4a' },
+    { surah: 'الكهف', number: 18, kind: 'range', from: 30, to: 44, year: 2026, seconds: 304, file: 'audio/kahf-30-44.mp3' },
+    { surah: 'الكهف', number: 18, kind: 'verse', from: 32, year: 2026, seconds: 389, file: 'audio/rec-091.m4a' },
+    { surah: 'الكهف', number: 18, kind: 'range', from: 45, to: 54, year: 2026, seconds: 273, file: 'audio/kahf-45-54.mp3' },
+    { surah: 'الكهف', number: 18, kind: 'range', from: 57, to: 73, year: 2026, seconds: 261, file: 'audio/rec-051.m4a' },
+    { surah: 'الكهف', number: 18, kind: 'range', from: 103, to: 110, year: 2026, seconds: 157, file: 'audio/rec-020.m4a' },
+    { surah: 'مريم', number: 19, kind: 'range', from: 16, to: 50, year: 2026, seconds: 516, file: 'audio/maryam-16-50.mp3' },
+    { surah: 'مريم', number: 19, kind: 'range', from: 41, to: 64, year: 2026, seconds: 373, file: 'audio/s019-41-64.mp3' },
+    { surah: 'مريم', number: 19, kind: 'range', from: 59, to: 76, year: 2026, seconds: 274, file: 'audio/maryam-59-76.mp3' },
+    { surah: 'مريم', number: 19, kind: 'range', from: 61, to: 98, year: 2026, seconds: 528, file: 'audio/maryam-61-98.mp3' },
+    { surah: 'طه', number: 20, kind: 'range', from: 77, to: 114, year: 2026, seconds: 581, file: 'audio/rec-043.m4a' },
+    { surah: 'طه', number: 20, kind: 'range', from: 1, to: 48, year: 2026, seconds: 410, file: 'audio/s020-1-48.mp3' },
+    { surah: 'طه', number: 20, kind: 'verse', from: 77, year: 2026, seconds: 408, file: 'audio/rec-088.m4a' },
+    { surah: 'طه', number: 20, kind: 'range', from: 112, to: 135, year: 2026, seconds: 451, file: 'audio/taha-112-135.mp3' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 1, to: 24, year: 2026, seconds: 365, file: 'audio/anbiya-1-24.mp3' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 1, to: 35, year: 2026, seconds: 494, file: 'audio/rec-015.m4a' },
+    { surah: 'الأنبياء', number: 21, kind: 'verse', from: 51, year: 2025, seconds: 257, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a02.mp3' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 83, to: 112, year: 2026, seconds: 537, file: 'audio/rec-042.m4a' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 87, to: 94, year: 2026, seconds: 156, file: 'audio/anbiya-87-94.mp3' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 94, to: 112, year: 2026, seconds: 371, file: 'audio/anbiya-94-112.mp3' },
+    { surah: 'الأنبياء', number: 21, kind: 'range', from: 95, to: 104, year: 2026, seconds: 225, file: 'audio/anbiya-95-104.mp3' },
+    { surah: 'الحج', number: 22, kind: 'range', from: 5, to: 13, year: 2026, seconds: 241, file: 'audio/rec-001.m4a' },
+    { surah: 'الحج', number: 22, kind: 'verse', from: 38, year: 2026, seconds: 190, file: 'audio/s022-38.mp3' },
+    { surah: 'المؤمنون', number: 23, kind: 'verse', from: 91, year: 2026, seconds: 395, file: 'audio/rec-008.m4a' },
+    { surah: 'المؤمنون', number: 23, kind: 'verse', from: 74, year: 2026, seconds: 337, file: 'audio/rec-048.m4a' },
+    { surah: 'المؤمنون', number: 23, kind: 'verse', from: 23, year: 2026, seconds: 502, file: 'audio/rec-087.m4a' },
+    { surah: 'المؤمنون', number: 23, kind: 'range', from: 97, to: 111, year: 2026, seconds: 281, file: 'audio/muminun-97-111.mp3' },
+    { surah: 'النور', number: 24, kind: 'range', from: 1, to: 20, year: 2026, seconds: 379, file: 'audio/s024-1-20.mp3' },
+    { surah: 'النور', number: 24, kind: 'range', from: 34, to: 46, year: 2026, seconds: 438, file: 'audio/nur-34-46.mp3' },
+    { surah: 'النور', number: 24, kind: 'verse', from: 34, year: 2025, seconds: 418, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a23.mp3' },
+    { surah: 'الفرقان', number: 25, kind: 'range', from: 1, to: 19, year: 2026, seconds: 494, file: 'audio/furqan-1-19.mp3' },
+    { surah: 'الفرقان', number: 25, kind: 'range', from: 20, to: 44, year: 2026, seconds: 408, file: 'audio/furqan-20-44.mp3' },
+    { surah: 'الفرقان', number: 25, kind: 'range', from: 20, to: 55, year: 2026, seconds: 534, file: 'audio/rec-037.m4a' },
+    { surah: 'الفرقان', number: 25, kind: 'range', from: 45, to: 77, year: 2026, seconds: 503, file: 'audio/s025-45-77.mp3' },
+    { surah: 'الفرقان', number: 25, kind: 'range', from: 71, to: 77, year: 2026, seconds: 95, file: 'audio/furqan-71-77.mp3' },
+    { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, year: 2026, seconds: 314, file: 'audio/rec-002.m4a' },
+    { surah: 'الشعراء', number: 26, kind: 'verse', from: 69, year: 2025, seconds: 420, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a06.mp3' },
+    { surah: 'الشعراء', number: 26, kind: 'range', from: 176, to: 227, year: 2026, seconds: 420, file: 'audio/s026-176-227.mp3' },
+    { surah: 'النمل', number: 27, kind: 'verse', from: 45, year: 2026, seconds: 475, file: 'audio/rec-085.m4a' },
+    { surah: 'النمل', number: 27, kind: 'range', from: 45, to: 64, year: 2026, seconds: 438, file: 'audio/s027-45-64.mp3' },
+    { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, year: 2026, seconds: 307, file: 'audio/naml-54-64.mp3' },
+    { surah: 'النمل', number: 27, kind: 'range', from: 54, to: 64, year: 2026, seconds: 308, file: 'audio/rec-038.m4a' },
+    { surah: 'النمل', number: 27, kind: 'range', from: 65, to: 93, year: 2026, seconds: 418, file: 'audio/s027-65-93.mp3' },
+    { surah: 'النمل', number: 27, kind: 'range', from: 87, to: 93, year: 2026, seconds: 158, file: 'audio/naml-87-93.mp3' },
+    { surah: 'القصص', number: 28, kind: 'range', from: 1, to: 20, year: 2026, seconds: 425, file: 'audio/s028-1-20.mp3' },
+    { surah: 'القصص', number: 28, kind: 'range', from: 1, to: 50, year: 2026, seconds: 1063, file: 'audio/s028-1-50.mp3' },
+    { surah: 'القصص', number: 28, kind: 'range', from: 30, to: 50, year: 2026, seconds: 493, file: 'audio/rec-003.m4a' },
+    { surah: 'القصص', number: 28, kind: 'range', from: 56, to: 68, year: 2026, seconds: 256, file: 'audio/rec-046.m4a' },
+    { surah: 'القصص', number: 28, kind: 'range', from: 76, to: 88, year: 2026, seconds: 393, file: 'audio/s028-76-88.mp3' },
+    { surah: 'العنكبوت', number: 29, kind: 'verse', from: 1, year: 2026, seconds: 256, file: 'audio/rec-024.m4a' },
+    { surah: 'العنكبوت', number: 29, kind: 'verse', from: 44, year: 2026, seconds: 581, file: 'audio/rec-036.m4a' },
+    { surah: 'الروم', number: 30, kind: 'range', from: 1, to: 23, year: 2026, seconds: 393, file: 'audio/s030-1-23.mp3' },
+    { surah: 'الروم', number: 30, kind: 'verse', from: 33, year: 2026, seconds: 275, file: 'audio/s030-33.mp3' },
+    { surah: 'الروم', number: 30, kind: 'range', from: 41, to: 50, year: 2026, seconds: 220, file: 'audio/rum-41-50.mp3' },
+    { surah: 'الروم', number: 30, kind: 'range', from: 41, to: 60, year: 2026, seconds: 464, file: 'audio/s030-41-60.mp3' },
+    { surah: 'الروم', number: 30, kind: 'range', from: 50, to: 60, year: 2026, seconds: 204, file: 'audio/rum-50-60.mp3' },
+    { surah: 'لقمان', number: 31, kind: 'range', from: 22, to: 34, year: 2026, seconds: 305, file: 'audio/luqman-22-34.mp3' },
+    { surah: 'لقمان', number: 31, kind: 'verse', from: 26, year: 2026, seconds: 233, file: 'audio/rec-061.m4a' },
+    { surah: 'الأحزاب', number: 33, kind: 'verse', from: 23, year: 2026, seconds: 254, file: 'audio/rec-081.m4a' },
+    { surah: 'الأحزاب', number: 33, kind: 'range', from: 59, to: 73, year: 2026, seconds: 309, file: 'audio/ahzab-59-73.mp3' },
+    { surah: 'الأحزاب', number: 33, kind: 'range', from: 59, to: 73, year: 2026, seconds: 265, file: 'audio/rec-007.m4a' },
+    { surah: 'سبأ', number: 34, kind: 'range', from: 1, to: 42, year: 2026, seconds: 890, file: 'audio/rec-033.m4a' },
+    { surah: 'سبأ', number: 34, kind: 'verse', from: 10, year: 2025, seconds: 283, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a03.mp3' },
+    { surah: 'فاطر', number: 35, kind: 'verse', from: 1, year: 2026, seconds: 532, file: 'audio/rec-019.m4a' },
+    { surah: 'فاطر', number: 35, kind: 'range', from: 1, to: 10, year: 2026, seconds: 259, file: 'audio/fatir-1-10.mp3' },
+    { surah: 'فاطر', number: 35, kind: 'verse', from: 9, year: 2026, seconds: 301, file: 'audio/rec-050.m4a' },
+    { surah: 'فاطر', number: 35, kind: 'range', from: 11, to: 18, year: 2026, seconds: 242, file: 'audio/fatir-11-18.mp3' },
+    { surah: 'فاطر', number: 35, kind: 'range', from: 19, to: 28, year: 2026, seconds: 173, file: 'audio/fatir-19-28.mp3' },
+    { surah: 'فاطر', number: 35, kind: 'range', from: 29, to: 45, year: 2026, seconds: 511, file: 'audio/fatir-29-45.mp3' },
+    { surah: 'يس', number: 36, kind: 'range', from: 18, to: 40, year: 2026, seconds: 379, file: 'audio/yasin-18-40.mp3' },
+    { surah: 'يس', number: 36, kind: 'verse', from: 36, year: 2026, seconds: 282, file: 'audio/rec-027.m4a' },
+    { surah: 'يس', number: 36, kind: 'verse', from: 36, year: 2026, seconds: 488, file: 'audio/rec-077.m4a' },
+    { surah: 'يس', number: 36, kind: 'range', from: 36, to: 70, year: 2026, seconds: 480, file: 'audio/yasin-36-70.mp3' },
+    { surah: 'يس', number: 36, kind: 'range', from: 68, to: 83, year: 2026, seconds: 250, file: 'audio/s036-68-83.mp3' },
+    { surah: 'يس', number: 36, kind: 'verse', from: 77, year: 2026, seconds: 111, file: 'audio/rec-059.m4a' },
+    { surah: 'الصافات', number: 37, kind: 'range', from: 39, to: 182, year: 2026, seconds: 1063, file: 'audio/saffat-39-182.mp3' },
+    { surah: 'الصافات', number: 37, kind: 'range', from: 123, to: 182, year: 2026, seconds: 494, file: 'audio/saffat-123-182.mp3' },
+    { surah: 'الصافات', number: 37, kind: 'verse', from: 123, year: 2025, seconds: 524, file: 'audio/rec-a12.mp3' },
+    { surah: 'ص', number: 38, kind: 'verse', from: 27, year: 2026, seconds: 515, file: 'audio/rec-094.m4a' },
+    { surah: 'ص', number: 38, kind: 'range', from: 27, to: 44, year: 2026, seconds: 274, file: 'audio/sad-27-44.mp3' },
+    { surah: 'ص', number: 38, kind: 'verse', from: 30, year: 2026, seconds: 200, file: 'audio/rec-055.m4a' },
+    { surah: 'ص', number: 38, kind: 'range', from: 45, to: 64, year: 2026, seconds: 253, file: 'audio/sad-45-64.mp3' },
+    { surah: 'الزمر', number: 39, kind: 'range', from: 8, to: 26, year: 2026, seconds: 504, file: 'audio/zumar-8-26.mp3' },
+    { surah: 'الزمر', number: 39, kind: 'verse', from: 22, year: 2025, seconds: 430, file: 'audio/rec-a13.mp3' },
+    { surah: 'الزمر', number: 39, kind: 'range', from: 27, to: 46, year: 2026, seconds: 376, file: 'audio/s039-27-46.mp3' },
+    { surah: 'الزمر', number: 39, kind: 'verse', from: 60, year: 2026, seconds: 328, file: 'audio/rec-095.m4a' },
+    { surah: 'الزمر', number: 39, kind: 'range', from: 68, to: 75, year: 2026, seconds: 238, file: 'audio/zumar-68-75.mp3' },
+    { surah: 'غافر', number: 40, kind: 'verse', from: 1, year: 2026, seconds: 525, file: 'audio/rec-047.m4a' },
+    { surah: 'غافر', number: 40, kind: 'range', from: 1, to: 20, year: 2026, seconds: 476, file: 'audio/ghafir-1-20.mp3' },
+    { surah: 'غافر', number: 40, kind: 'verse', from: 1, year: 2025, seconds: 448, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a08.mp3' },
+    { surah: 'غافر', number: 40, kind: 'verse', from: 13, year: 2026, seconds: 475, file: 'audio/s040-13.mp3' },
+    { surah: 'غافر', number: 40, kind: 'verse', from: 30, year: 2026, seconds: 459, file: 'audio/s040-30.mp3' },
+    { surah: 'غافر', number: 40, kind: 'range', from: 36, to: 51, year: 2026, seconds: 380, file: 'audio/s040-36-51.mp3' },
+    { surah: 'غافر', number: 40, kind: 'range', from: 58, to: 77, year: 2026, seconds: 381, file: 'audio/rec-029.m4a' },
+    { surah: 'فصلت', number: 41, kind: 'verse', from: 19, year: 2026, seconds: 248, file: 'audio/rec-052.m4a' },
+    { surah: 'فصلت', number: 41, kind: 'range', from: 19, to: 36, year: 2026, seconds: 370, file: 'audio/fussilat-19-36.mp3' },
+    { surah: 'فصلت', number: 41, kind: 'verse', from: 19, year: 2025, seconds: 371, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a25.mp3' },
+    { surah: 'فصلت', number: 41, kind: 'range', from: 39, to: 54, year: 2026, seconds: 496, file: 'audio/fussilat-39-54-b.mp3' },
+    { surah: 'فصلت', number: 41, kind: 'range', from: 45, to: 51, year: 2026, seconds: 174, file: 'audio/fussilat-45-51.mp3' },
+    { surah: 'الشورى', number: 42, kind: 'verse', from: 7, year: 2026, seconds: 1144, file: 'audio/s042-7.mp3' },
+    { surah: 'الشورى', number: 42, kind: 'range', from: 17, to: 31, year: 2026, seconds: 325, file: 'audio/rec-017.m4a' },
+    { surah: 'الشورى', number: 42, kind: 'verse', from: 17, year: 2025, seconds: 483, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a18.mp3' },
+    { surah: 'الشورى', number: 42, kind: 'range', from: 47, to: 53, year: 2026, seconds: 198, file: 'audio/rec-009.m4a' },
+    { surah: 'الزخرف', number: 43, kind: 'verse', from: 57, year: 2026, seconds: 484, file: 'audio/rec-086.m4a' },
+    { surah: 'الزخرف', number: 43, kind: 'range', from: 57, to: 89, year: 2026, seconds: 525, file: 'audio/s043-57-89.mp3' },
+    { surah: 'الزخرف', number: 43, kind: 'verse', from: 57, year: 2025, seconds: 506, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a24.mp3' },
+    { surah: 'الدخان', number: 44, kind: 'range', from: 1, to: 16, year: 2026, seconds: 169, file: 'audio/rec-022.m4a' },
+    { surah: 'الدخان', number: 44, kind: 'range', from: 38, to: 59, year: 2026, seconds: 210, file: 'audio/dukhan-38-59.mp3' },
+    { surah: 'الجاثية', number: 45, kind: 'range', from: 1, to: 26, year: 2026, seconds: 478, file: 'audio/rec-028.m4a' },
+    { surah: 'الجاثية', number: 45, kind: 'range', from: 12, to: 27, year: 2026, seconds: 352, file: 'audio/jathiya-12-27.mp3' },
+    { surah: 'الجاثية', number: 45, kind: 'range', from: 12, to: 36, year: 2026, seconds: 481, file: 'audio/s045-12-36.mp3' },
+    { surah: 'الجاثية', number: 45, kind: 'verse', from: 27, year: 2025, seconds: 208, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a09.mp3' },
+    { surah: 'الأحقاف', number: 46, kind: 'range', from: 21, to: 35, year: 2026, seconds: 376, file: 'audio/rec-018.m4a' },
+    { surah: 'الفتح', number: 48, kind: 'range', from: 27, to: 29, year: 2026, seconds: 148, file: 'audio/fath-27-29.mp3' },
+    { surah: 'ق', number: 50, kind: 'verse', from: 1, year: 2026, seconds: 532, file: 'audio/rec-030.m4a' },
+    { surah: 'ق', number: 50, kind: 'range', from: 1, to: 35, year: 2026, seconds: 562, file: 'audio/qaf-1-35.m4a' },
+    { surah: 'الذاريات', number: 51, kind: 'range', from: 1, to: 37, year: 2026, seconds: 298, file: 'audio/rec-074.m4a' },
+    { surah: 'الذاريات', number: 51, kind: 'verse', from: 46, year: 2026, seconds: 165, file: 'audio/s051-46.mp3' },
+    { surah: 'النجم', number: 53, kind: 'range', from: 1, to: 40, year: 2026, seconds: 378, file: 'audio/s053-1-40.mp3' },
+    { surah: 'النجم', number: 53, kind: 'verse', from: 1, year: 2026, seconds: 376, file: 'audio/s053-1.mp3' },
+    { surah: 'النجم', number: 53, kind: 'verse', from: 26, year: 2026, seconds: 196, file: 'audio/rec-064.m4a' },
+    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 25, year: 2026, seconds: 201, file: 'audio/rahman-1-25.mp3' },
+    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 28, year: 2026, seconds: 249, file: 'audio/rec-023.m4a' },
+    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 47, year: 2026, seconds: 469, file: 'audio/rec-032.m4a' },
+    { surah: 'الرحمن', number: 55, kind: 'range', from: 26, to: 46, year: 2026, seconds: 236, file: 'audio/rahman-26-46.mp3' },
+    { surah: 'الواقعة', number: 56, kind: 'range', from: 41, to: 74, year: 2026, seconds: 338, file: 'audio/waqia-41-74.mp3' },
+    { surah: 'الواقعة', number: 56, kind: 'range', from: 63, to: 96, year: 2025, seconds: 253, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-a01.mp3' },
+    { surah: 'الواقعة', number: 56, kind: 'range', from: 75, to: 96, year: 2026, seconds: 229, file: 'audio/waqia-75-96.mp3' },
+    { surah: 'الواقعة', number: 56, kind: 'verse', from: 89, year: 2026, seconds: 211, file: 'audio/rec-044.m4a' },
+    { surah: 'الحديد', number: 57, kind: 'range', from: 11, to: 17, year: 2026, seconds: 235, file: 'audio/hadid-11-17.mp3' },
+    { surah: 'الحديد', number: 57, kind: 'range', from: 11, to: 19, year: 2026, seconds: 291, file: 'audio/rec-080.m4a' },
+    { surah: 'الحديد', number: 57, kind: 'verse', from: 16, year: 2026, seconds: 214, file: 'audio/rec-010.m4a' },
+    { surah: 'الحديد', number: 57, kind: 'verse', from: 16, year: 2026, seconds: 219, file: 'audio/rec-067.m4a' },
+    { surah: 'الحديد', number: 57, kind: 'range', from: 18, to: 24, year: 2026, seconds: 285, file: 'audio/hadid-18-24.mp3' },
+    { surah: 'الحديد', number: 57, kind: 'verse', from: 20, year: 2026, seconds: 161, file: 'audio/rec-073.m4a' },
+    { surah: 'التحريم', number: 66, kind: 'range', from: 6, to: 12, year: 2026, seconds: 231, file: 'audio/tahrim-6-12.mp3' },
+    { surah: 'الحاقة', number: 69, kind: 'range', from: 1, to: 24, year: 2026, seconds: 196, file: 'audio/haqqah-b.mp3' },
+    { surah: 'الحاقة', number: 69, kind: 'range', from: 19, to: 37, year: 2026, seconds: 212, file: 'audio/haqqah-19-37.mp3' },
+    { surah: 'الحاقة', number: 69, kind: 'range', from: 25, to: 43, year: 2026, seconds: 130, file: 'audio/haqqah-a.mp3' },
+    { surah: 'نوح', number: 71, kind: 'range', from: 17, to: 28, year: 2026, seconds: 157, file: 'audio/nuh-zayed.mp3' },
+    { surah: 'النبأ', number: 78, kind: 'verse', from: 31, year: 2026, seconds: 131, file: 'audio/rec-071.m4a' },
   ];
 
   var ADHAN = [
@@ -428,6 +428,83 @@ var FULL = [
   var cards = [];
   var seeking = false;
 
+  /* ---------- تصفية السنوات في الروائع ---------- */
+  var yearFilter = document.getElementById('year-filter');
+  var yearList = document.getElementById('year-list');
+  var yearBar = document.getElementById('year-bar');
+  var yearChip = document.getElementById('year-chip');
+  var yearBack = document.getElementById('year-back');
+  var yearNote = document.getElementById('year-note');
+
+  /* ملاحظة لكل سنة على حدة. لإضافة ملاحظة: اكتب السنة والنص. للحذف: امسح السطر. */
+  var YEAR_NOTES = {
+    2025: 'هيتم إضافة باقي تلاوات ٢٠٢٥ قريبًا'
+  };
+
+  function yearOf(track) { return track.year || 2026; }
+
+  function yearCounts(tracks) {
+    var map = {};
+    tracks.forEach(function (t) { var y = yearOf(t); map[y] = (map[y] || 0) + 1; });
+    return Object.keys(map).map(Number).sort(function (a, b) { return b - a; }).map(function (y) {
+      return { year: y, count: map[y] };
+    });
+  }
+
+  function newestYear() {
+    var years = yearCounts(TRACKS);
+    return years.length ? years[0].year : 2026;
+  }
+
+  function showYears(picked) {
+    var years = yearCounts(picked.tracks || []);
+    yearList.innerHTML = years.map(function (item) {
+      return '<button type="button" class="year-card" data-year="' + item.year + '">' +
+        '<span class="year-num">' + ar(item.year) + '</span>' +
+        '<span class="year-count">' + ar(item.count) + ' تلاوة</span></button>';
+    }).join('');
+    yearFilter.hidden = false;
+    yearBar.hidden = true;
+    yearNote.hidden = true;
+    grid.hidden = true;
+    searchBox.hidden = true;
+    count.hidden = false;
+    count.textContent = ar((picked.tracks || []).length) + ' ' + (picked.unit || 'تلاوة');
+  }
+
+  function openYear(year, opts) {
+    var picked = null;
+    PLAYLISTS.forEach(function (item) { if (item.id === 'rawae') picked = item; });
+    if (!picked) return;
+    var tracks = (picked.tracks || []).filter(function (t) { return yearOf(t) === year; });
+    active = { id: picked.id, heading: picked.heading, unit: picked.unit, tracks: tracks };
+    yearFilter.hidden = true;
+    yearBar.hidden = false;
+    yearChip.textContent = 'سنة ' + ar(year);
+    var note = YEAR_NOTES[year] || '';
+    yearNote.textContent = note;
+    yearNote.hidden = !note;
+    grid.hidden = false;
+    searchBox.hidden = false;
+    count.hidden = false;
+    count.textContent = ar(tracks.length) + ' تلاوة';
+    empty.hidden = true;
+    search.value = '';
+    queue.length = 0;
+    shuffleBag = [];
+    render();
+    if (!(opts && opts.noScroll) && library.scrollIntoView) {
+      library.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  yearList.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-year]');
+    if (btn) openYear(Number(btn.getAttribute('data-year')));
+  });
+
+  yearBack.addEventListener('click', function () { setPlaylist('rawae'); });
+
   /* ---------- بناء البطاقات ---------- */
   function buildCard(track, index) {
     var card = document.createElement('article');
@@ -589,7 +666,14 @@ var FULL = [
     queue.length = 0;
     shuffleBag = [];
 
-    render();
+    if (picked.id === 'rawae') {
+      showYears(picked);
+    } else {
+      yearFilter.hidden = true;
+      yearBar.hidden = true;
+      yearNote.hidden = true;
+      render();
+    }
 
     if (!(opts && opts.noScroll) && library.scrollIntoView) {
       library.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -930,7 +1014,7 @@ var FULL = [
     });
   });
 
-  heroPlay.addEventListener('click', function () { setPlaylist('rawae'); play(0); });
+  heroPlay.addEventListener('click', function () { setPlaylist('rawae', { noScroll: true }); openYear(newestYear(), { noScroll: true }); play(0); });
 
   /* عدد كل بلايست على بطاقته، حتى قبل ما الزائر يختار. */
   PLAYLISTS.forEach(function (item) {
@@ -952,6 +1036,11 @@ var FULL = [
         if (slugOf(list[i]) !== slug) continue;
         if (!!list[i].video !== isVideo) continue;
         setPlaylist(PLAYLISTS[p].id, { noScroll: true });
+        if (!isVideo && PLAYLISTS[p].id === 'rawae') {
+          openYear(yearOf(list[i]), { noScroll: true });
+          var moved = active.tracks.indexOf(list[i]);
+          if (moved >= 0) i = moved;
+        }
         if (isVideo) openVideo(i); else play(i);
         var target = cards[i] && cards[i].el;
         if (target && target.scrollIntoView) {

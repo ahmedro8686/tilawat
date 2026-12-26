@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="تلاوات">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="assets/css/style.css?v=63">
+<link rel="stylesheet" href="assets/css/style.css?v=71">
 </head>
 <body>
 
@@ -147,6 +147,18 @@
       </div>
 
       <div class="panel" id="library-panel" role="region" aria-label="التلاوات">
+
+      <p class="year-note" id="year-note" hidden></p>
+
+      <div class="years" id="year-filter" hidden>
+        <p class="years-title">اختر السنة</p>
+        <div class="years-grid" id="year-list"></div>
+      </div>
+
+      <div class="year-bar" id="year-bar" hidden>
+        <button type="button" class="year-back" id="year-back">→ كل السنوات</button>
+        <span class="year-chip" id="year-chip"></span>
+      </div>
 
       <div class="search" id="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -284,7 +296,7 @@
   <audio id="audio" preload="none"></audio>
 </div>
 
-<script src="assets/js/app.js?v=63" defer></script>
+<script src="assets/js/app.js?v=71" defer></script>
 <script data-goatcounter="https://ahmedro8686.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
