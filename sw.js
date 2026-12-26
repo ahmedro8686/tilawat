@@ -2,7 +2,7 @@
    الصوت والفيديو مش متخزّنين: دول محتاجين اتصال، أو المستخدم ينزّلهم الأول.
    التحديث: صفحات HTML بتجيب من الشبكة الأول، فلما يكون فيه اتصال البناء الجديد بيوصل فورًا. */
 
-var VERSION = 'v89';
+var VERSION = 'v91';
 var CACHE = 'tilawat-' + VERSION;
 
 var PRECACHE = [
@@ -12,7 +12,7 @@ var PRECACHE = [
   'manifest.webmanifest',
   'assets/css/style.css?v=81',
   'assets/css/mushaf.css?v=70',
-  'assets/js/app.js?v=89',
+  'assets/js/app.js?v=91',
   'assets/js/mushaf.js?v=81',
   'assets/js/quran-data.js',
   'assets/fonts/amiri-400-arabic.woff2',
