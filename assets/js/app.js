@@ -348,6 +348,17 @@
     { surah: 'التوبة', number: 9, kind: 'range', from: 28, to: 37, year: 2025, seconds: 342, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f36.mp3' },
     { surah: 'التوبة', number: 9, kind: 'range', from: 67, to: 80, year: 2025, seconds: 396, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f37.mp3' },
     { surah: 'يونس', number: 10, kind: 'range', from: 93, to: 103, year: 2025, seconds: 211, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f39.mp3' },
+    { surah: 'النساء', number: 4, kind: 'range', from: 114, to: 122, year: 2025, seconds: 234, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f04.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 7, to: 18, year: 2025, seconds: 358, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f11.mp3' },
+    { surah: 'الإسراء', number: 17, kind: 'range', from: 82, to: 96, year: 2025, seconds: 256, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f12.mp3' },
+    { surah: 'المؤمنون', number: 23, kind: 'range', from: 84, to: 101, year: 2025, seconds: 235, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f15.mp3' },
+    { surah: 'العنكبوت', number: 29, kind: 'range', from: 2, to: 13, year: 2025, seconds: 243, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f20.mp3' },
+    { surah: 'القلم', number: 68, kind: 'range', from: 34, to: 52, year: 2025, seconds: 209, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f27.mp3' },
+    { surah: 'النجم', number: 53, kind: 'range', from: 1, to: 26, year: 2025, seconds: 222, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f28.m4a' },
+    { surah: 'الشورى', number: 42, kind: 'range', from: 27, to: 46, year: 2025, seconds: 365, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f30.mp3' },
+    { surah: 'الحاقة', number: 69, kind: 'range', from: 25, to: 52, year: 2025, seconds: 232, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f32.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 44, to: 58, year: 2025, seconds: 407, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f35.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 165, to: 206, year: 2025, seconds: 851, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f38.mp3' },
   ];
 
   var ADHAN = [
