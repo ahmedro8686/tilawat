@@ -307,6 +307,24 @@
     { surah: 'الأنعام', number: 6, kind: 'range', from: 83, to: 94, year: 2025, seconds: 386, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-d21.mp3' },
     { surah: 'النبأ', number: 78, kind: 'range', from: 31, to: 40, year: 2025, seconds: 135, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-d22.mp3' },
     { surah: 'الأنعام', number: 6, kind: 'range', from: 21, to: 28, year: 2025, seconds: 179, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-d23.mp3' },
+    { surah: 'طه', number: 20, kind: 'range', from: 115, to: 130, year: 2025, seconds: 252, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e02.mp3' },
+    { surah: 'الأنعام', number: 6, kind: 'range', from: 12, to: 20, year: 2025, seconds: 196, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e03.mp3' },
+    { surah: 'النور', number: 24, kind: 'range', from: 1, to: 26, year: 2025, seconds: 579, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e04.mp3' },
+    { surah: 'النور', number: 24, kind: 'range', from: 27, to: 44, year: 2025, seconds: 712, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e05.mp3' },
+    { surah: 'الفرقان', number: 25, kind: 'range', from: 1, to: 32, year: 2025, seconds: 650, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e06.mp3' },
+    { surah: 'النور', number: 24, kind: 'range', from: 58, to: 64, year: 2025, seconds: 366, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e07.mp3' },
+    { surah: 'الزخرف', number: 43, kind: 'range', from: 57, to: 89, year: 2025, seconds: 490, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e08.mp3' },
+    { surah: 'الزخرف', number: 43, kind: 'range', from: 57, to: 73, year: 2025, seconds: 327, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e10.m4a' },
+    { surah: 'الزخرف', number: 43, kind: 'range', from: 74, to: 89, year: 2025, seconds: 263, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e11.m4a' },
+    { surah: 'العنكبوت', number: 29, kind: 'range', from: 22, to: 27, year: 2025, seconds: 163, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e12.m4a' },
+    { surah: 'التوبة', number: 9, kind: 'range', from: 111, to: 129, year: 2025, seconds: 502, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e13.mp3' },
+    { surah: 'إبراهيم', number: 14, kind: 'range', from: 24, to: 41, year: 2025, seconds: 371, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e14.mp3' },
+    { surah: 'سبأ', number: 34, kind: 'range', from: 15, to: 39, year: 2025, seconds: 537, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e15.m4a' },
+    { surah: 'يوسف', number: 12, kind: 'range', from: 1, to: 29, year: 2025, seconds: 862, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e16.mp3' },
+    { surah: 'الصافات', number: 37, kind: 'range', from: 39, to: 122, year: 2025, seconds: 573, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e17.m4a' },
+    { surah: 'غافر', number: 40, kind: 'range', from: 2, to: 15, year: 2025, seconds: 658, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e19.m4a' },
+    { surah: 'الأحزاب', number: 33, kind: 'range', from: 28, to: 44, year: 2025, seconds: 436, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e20.mp3' },
+    { surah: 'الحديد', number: 57, kind: 'range', from: 16, to: 22, year: 2025, seconds: 324, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e21.mp3' },
   ];
 
   var ADHAN = [
@@ -537,7 +555,10 @@ var FULL = [
     var picked = null;
     PLAYLISTS.forEach(function (item) { if (item.id === 'rawae') picked = item; });
     if (!picked) return;
-    var tracks = (picked.tracks || []).filter(function (t) { return yearOf(t) === year; });
+    var tracks = (picked.tracks || []).filter(function (t) { return yearOf(t) === year; })
+      .sort(function (a, b) {
+        return (a.number - b.number) || ((a.from || 0) - (b.from || 0)) || ((a.to || 0) - (b.to || 0));
+      });
     active = { id: picked.id, heading: picked.heading, unit: picked.unit, tracks: tracks };
     yearFilter.hidden = true;
     yearBar.hidden = false;
