@@ -245,6 +245,7 @@
     { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 73, to: 74, seconds: 70, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/video-v10.mp4', poster: 'assets/video/v10.jpg' },
     { video: true, surah: 'الفرقان', number: 25, kind: 'range', from: 21, to: 24, seconds: 60, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/video-v12.mp4', poster: 'assets/video/v12.jpg' },
     { video: true, surah: 'الزمر', number: 39, kind: 'range', from: 53, to: 55, seconds: 76, file: 'assets/video/v8.mp4', poster: 'assets/video/v8.jpg' },
+    { video: true, surah: 'القصص', number: 28, kind: 'range', from: 83, to: 88, seconds: 132, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/video-v14.mp4', poster: 'assets/video/v14.jpg' },
     { video: true, surah: 'يونس', number: 10, kind: 'verse', from: 25, seconds: 30, file: 'assets/video/v9.mp4', poster: 'assets/video/v9.jpg' },
     { video: true, surah: 'الحديد', number: 57, kind: 'range', from: 16, to: 17, seconds: 90, file: 'assets/video/v2.mp4', poster: 'assets/video/v2-black.jpg' },
     { video: true, surah: 'البقرة', number: 2, kind: 'verse', from: 259, seconds: 84, file: 'assets/video/v3.mp4', poster: 'assets/video/v3-black.jpg' }
