@@ -677,6 +677,7 @@ body.has-player .card-next { display: inline-flex; }
 
 /* ---------- shuffle ---------- */
 #pl-shuffle[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+#pl-repeat[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
 
 /* ---------- player on small phones ---------- */
 @media (max-width: 560px) {

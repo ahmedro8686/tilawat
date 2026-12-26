@@ -395,6 +395,7 @@ var FULL = [
   var plPrev = document.getElementById('pl-prev');
   var plNext = document.getElementById('pl-next');
   var plShuffle = document.getElementById('pl-shuffle');
+  var plRepeat = document.getElementById('pl-repeat');
   var plDl = document.getElementById('pl-dl');
   var plClose = document.getElementById('pl-close');
 
@@ -758,6 +759,21 @@ var FULL = [
     if (shuffled) buildBag(current);
     plStatus.textContent = shuffled ? 'ترتيب عشوائي' : 'الترتيب الأصلي';
   });
+
+  /* تكرار التلاوة الحالية: تفضل تعيد نفس التلاوة ومتنتقلش للي بعدها */
+  var repeating = false;
+  try { repeating = localStorage.getItem('talawat-repeat') === '1'; } catch (error) { /* التخزين غير متاح */ }
+  function paintRepeat() {
+    plRepeat.setAttribute('aria-pressed', String(repeating));
+    plRepeat.setAttribute('aria-label', repeating ? 'إيقاف تكرار التلاوة' : 'تكرار التلاوة الحالية');
+  }
+  paintRepeat();
+  plRepeat.addEventListener('click', function () {
+    repeating = !repeating;
+    try { localStorage.setItem('talawat-repeat', repeating ? '1' : '0'); } catch (error) { /* التخزين غير متاح */ }
+    paintRepeat();
+    plStatus.textContent = repeating ? 'تكرار التلاوة الحالية' : '';
+  });
   plClose.addEventListener('click', function () {
     audio.pause();
     audio.removeAttribute('src');
@@ -773,7 +789,16 @@ var FULL = [
     paint();
   });
   audio.addEventListener('pause', paint);
-  audio.addEventListener('ended', function () { step(1); });
+  audio.addEventListener('ended', function () {
+    if (repeating && current >= 0) {
+      audio.currentTime = 0;
+      var again = audio.play();
+      if (again && typeof again.catch === 'function') again.catch(function () { /* تجاهل */ });
+      paint();
+      return;
+    }
+    step(1);
+  });
   audio.addEventListener('error', function () {
     if (current >= 0) plStatus.textContent = 'تعذّر تشغيل هذا الملف.';
   });
