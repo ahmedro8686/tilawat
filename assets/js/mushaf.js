@@ -328,6 +328,7 @@
   var autoOn = false;
   var rafId = null;
   var lastT = 0;
+  var acc = 0;
 
   try {
     var lv = parseInt(localStorage.getItem('talawat-mushaf-speed'), 10);
@@ -348,11 +349,13 @@
 
   function tick(t) {
     if (!autoOn) return;
-    if (!lastT) lastT = t;
+    if (!lastT) { lastT = t; acc = window.scrollY; }
     var dt = (t - lastT) / 1000;
     lastT = t;
     if (dt > 0.2) dt = 0.2;
-    window.scrollBy(0, SPEEDS[level] * dt);
+    acc += SPEEDS[level] * dt;
+    var target = Math.round(acc);
+    if (target > window.scrollY) window.scrollTo(0, target);
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) { setAuto(false); return; }
     rafId = requestAnimationFrame(tick);
   }
@@ -362,6 +365,7 @@
     autoToggle.setAttribute('aria-pressed', String(on));
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     lastT = 0;
+    acc = window.scrollY;
     if (on) rafId = requestAnimationFrame(tick);
   }
 
