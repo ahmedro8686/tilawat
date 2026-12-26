@@ -16,8 +16,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="تلاوات">
-<link rel="stylesheet" href="assets/css/style.css?v=66">
-<link rel="stylesheet" href="assets/css/mushaf.css?v=66">
+<link rel="stylesheet" href="assets/css/style.css?v=67">
+<link rel="stylesheet" href="assets/css/mushaf.css?v=67">
 </head>
 <body>
 
@@ -100,6 +100,18 @@
     (نص مصحف المدينة، KFGQPC).
   </p>
 
+  <div class="mf-auto" id="mf-auto" hidden>
+    <button type="button" class="mf-auto-btn mf-auto-play" id="mf-auto-toggle" aria-pressed="false" aria-label="تمرير تلقائي">
+      <svg class="ico-scroll-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      <svg class="ico-scroll-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5h3v13H8zM13 5.5h3v13h-3z"/></svg>
+    </button>
+    <div class="mf-auto-speed" role="group" aria-label="سرعة التمرير">
+      <button type="button" class="mf-auto-btn" data-mf-speed="1" aria-label="أسرع">+</button>
+      <span class="mf-auto-label" id="mf-speed-label">متوسط</span>
+      <button type="button" class="mf-auto-btn" data-mf-speed="-1" aria-label="أبطأ">−</button>
+    </div>
+  </div>
+
 </main>
 
 <footer class="site-foot">
@@ -116,7 +128,7 @@
   </div>
 </footer>
 
-<script src="assets/js/mushaf.js?v=66" defer></script>
+<script src="assets/js/mushaf.js?v=67" defer></script>
 <script data-goatcounter="https://ahmedro8686.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

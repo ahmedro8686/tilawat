@@ -139,6 +139,8 @@
     reader.hidden = true;
     loading.hidden = true;
     document.body.classList.remove('mf-reading');
+    autoBox.hidden = true;
+    setAuto(false);
   }
 
   indexBox.addEventListener('click', function (event) {
@@ -212,6 +214,7 @@
     indexBox.hidden = true;
     reader.hidden = false;
     document.body.classList.add('mf-reading');
+    autoBox.hidden = false;
     applySize();
     if (jumpTo) {
       var el = document.getElementById('a' + jumpTo[0] + '-' + jumpTo[1]);
@@ -313,6 +316,60 @@
       try { localStorage.setItem(MARK_KEY, JSON.stringify({ s: t[0], a: t[1], t: Date.now() })); } catch (e) { /* التخزين غير متاح */ }
     }, 900);
   });
+
+  /* ---------- التمرير التلقائي ---------- */
+  var SPEEDS = [10, 18, 28, 42, 60];
+  var SPEED_NAMES = ['بطيء جدًا', 'بطيء', 'متوسط', 'سريع', 'سريع جدًا'];
+  var autoBox = document.getElementById('mf-auto');
+  var autoToggle = document.getElementById('mf-auto-toggle');
+  var speedLabel = document.getElementById('mf-speed-label');
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mf-speed]'));
+  var level = 2;
+  var autoOn = false;
+  var rafId = null;
+  var lastT = 0;
+
+  try {
+    var lv = parseInt(localStorage.getItem('talawat-mushaf-speed'), 10);
+    if (lv >= 0 && lv <= 4) level = lv;
+  } catch (e) { /* التخزين غير متاح */ }
+
+  function paintSpeed() {
+    speedLabel.textContent = SPEED_NAMES[level];
+    try { localStorage.setItem('talawat-mushaf-speed', String(level)); } catch (e) { /* التخزين غير متاح */ }
+  }
+
+  speedBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      level = Math.min(4, Math.max(0, level + Number(b.getAttribute('data-mf-speed'))));
+      paintSpeed();
+    });
+  });
+
+  function tick(t) {
+    if (!autoOn) return;
+    if (!lastT) lastT = t;
+    var dt = (t - lastT) / 1000;
+    lastT = t;
+    if (dt > 0.2) dt = 0.2;
+    window.scrollBy(0, SPEEDS[level] * dt);
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) { setAuto(false); return; }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setAuto(on) {
+    autoOn = on;
+    autoToggle.setAttribute('aria-pressed', String(on));
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    lastT = 0;
+    if (on) rafId = requestAnimationFrame(tick);
+  }
+
+  autoToggle.addEventListener('click', function () { setAuto(!autoOn); });
+  ['wheel', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (autoOn) setAuto(false); }, { passive: true });
+  });
+  paintSpeed();
 
   /* ---------- الإقلاع ---------- */
   loadData(function () {
