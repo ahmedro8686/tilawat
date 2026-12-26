@@ -325,6 +325,7 @@
     { surah: 'غافر', number: 40, kind: 'range', from: 2, to: 15, year: 2025, seconds: 658, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e19.m4a' },
     { surah: 'الأحزاب', number: 33, kind: 'range', from: 28, to: 44, year: 2025, seconds: 436, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e20.mp3' },
     { surah: 'الحديد', number: 57, kind: 'range', from: 16, to: 22, year: 2025, seconds: 324, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e21.mp3' },
+    { surah: 'ص', number: 38, kind: 'range', from: 30, to: 44, year: 2025, seconds: 200, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-e09.mp3' },
   ];
 
   var ADHAN = [
