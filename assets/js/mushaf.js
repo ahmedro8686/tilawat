@@ -157,16 +157,13 @@
   });
 
   /* ---------- القراءة ---------- */
-  var BASMALA = '';
+  function basmalaHtml(s) {
+    if (s === 1 || s === 9) return '';
+    return '<span class="mf-basmala">' + Q.basmala + '</span>';
+  }
 
   function ayahHtml(s, a, txt) {
-    if (!BASMALA) BASMALA = Q.ayahs[0] + ' ';
-    var extra = '';
-    if (a === 1 && s !== 1 && s !== 9 && txt.indexOf(BASMALA) === 0) {
-      extra = '<span class="mf-basmala">' + BASMALA.trim() + '</span>';
-      txt = txt.slice(BASMALA.length);
-    }
-    return extra + '<span class="mf-ayah" id="a' + s + '-' + a + '" data-s="' + s + '" data-a="' + a + '">' +
+    return '<span class="mf-ayah" id="a' + s + '-' + a + '" data-s="' + s + '" data-a="' + a + '">' +
       txt + ' <span class="mf-mark-ayah">' + ar(a) + '</span></span> ';
   }
 
@@ -174,7 +171,7 @@
     var st = starts();
     var from = st[s - 1];
     var to = from + Q.counts[s - 1] - 1;
-    var html = '';
+    var html = basmalaHtml(s);
     for (var i = from; i <= to; i++) {
       html += ayahHtml(s, i - from + 1, Q.ayahs[i]);
     }
@@ -192,7 +189,7 @@
       var s = surahOf(i);
       var a = i - starts()[s - 1] + 1;
       if (s !== lastS) {
-        html += '<div class="mf-sura-head">سورة ' + Q.names[s - 1] + '</div>';
+        html += '<div class="mf-sura-head">سورة ' + Q.names[s - 1] + '</div>' + basmalaHtml(s);
         lastS = s;
       }
       html += ayahHtml(s, a, Q.ayahs[i]);
