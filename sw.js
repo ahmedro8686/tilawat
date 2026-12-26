@@ -2,7 +2,7 @@
    الصوت والفيديو مش متخزّنين: دول محتاجين اتصال، أو المستخدم ينزّلهم الأول.
    التحديث: صفحات HTML بتجيب من الشبكة الأول، فلما يكون فيه اتصال البناء الجديد بيوصل فورًا. */
 
-var VERSION = 'v82';
+var VERSION = 'v83';
 var CACHE = 'tilawat-' + VERSION;
 
 var PRECACHE = [
@@ -12,7 +12,7 @@ var PRECACHE = [
   'manifest.webmanifest',
   'assets/css/style.css?v=81',
   'assets/css/mushaf.css?v=70',
-  'assets/js/app.js?v=82',
+  'assets/js/app.js?v=83',
   'assets/js/mushaf.js?v=81',
   'assets/js/quran-data.js',
   'assets/fonts/amiri-400-arabic.woff2',
@@ -105,16 +105,19 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* باقي الملفات: من المخزّن فورًا، وبيتحدّث في الخلفية للزيارة الجاية. */
+  /* باقي الملفات: من المخزّن فورًا لو نفس الرابط بالظبط، وبيتحدّث في الخلفية للزيارة الجاية.
+     المطابقة بالظبط مش بتتجاهل ?v=، علشان البناء الجديد ما يتلخبطش مع القديم. */
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(function (hit) {
+    caches.match(request).then(function (hit) {
       var fromNet = fetch(request).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
           caches.open(CACHE).then(function (cache) { cache.put(request, copy); }).catch(function () {});
         }
         return response;
-      }).catch(function () { return hit; });
+      }).catch(function () {
+        return hit || caches.match(request, { ignoreSearch: true });
+      });
       return hit || fromNet;
     })
   );
