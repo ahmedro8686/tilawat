@@ -381,4 +381,12 @@
     paintContinue();
     route();
   });
+
+  /* تسجيل عامل الخدمة هنا كمان: اللي بيفتح المصحف على طول يشتغل عنده أوفلاين. */
+  var swOk = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && swOk) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* لا يهم */ });
+    });
+  }
 })();

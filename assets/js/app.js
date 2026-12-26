@@ -535,6 +535,25 @@ var FULL = [
   var library = document.getElementById('library');
   var soon = document.getElementById('soon');
   var soonText = document.getElementById('soon-text');
+  var toast = document.getElementById('toast');
+  var toastTimer = 0;
+
+  /* رسالة قصيرة تحت، للكلام اللي مالوش مكان في الصفحة (زي محاولة تشغيل من غير نت). */
+  function showToast(text) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.hidden = false;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('is-on');
+      toast.hidden = true;
+    }, 7000);
+  }
+
+  var OFFLINE_AUDIO = 'التلاوة محتاجة إنترنت. نزّلها وانت متصل، وبعدها تشتغل من غير نت.';
+  var OFFLINE_VIDEO = 'الفيديو محتاج إنترنت. نزّله وانت متصل، وبعدها يتشاف من غير نت.';
+  function connected() { return navigator.onLine !== false; }
 
   var player = document.getElementById('player');
   var audio = document.getElementById('audio');
@@ -842,6 +861,7 @@ var FULL = [
   function play(index) {
     var track = (active.tracks || [])[index];
     if (!track) return;
+    if (!connected()) { showToast(OFFLINE_AUDIO); return; }
     current = index;
 
     plStatus.textContent = '';
@@ -976,6 +996,7 @@ var FULL = [
   function openVideo(index) {
     var track = (active.tracks || [])[index];
     if (!track || !track.video) return;
+    if (!connected()) { showToast(OFFLINE_VIDEO); return; }
     vTitle.textContent = titleOf(track);
     vRange.textContent = noteOf(track);
     video.poster = track.poster || '';
@@ -1049,7 +1070,9 @@ var FULL = [
     step(1);
   });
   audio.addEventListener('error', function () {
-    if (current >= 0) plStatus.textContent = 'تعذّر تشغيل هذا الملف.';
+    if (current < 0) return;
+    if (!connected()) { showToast(OFFLINE_AUDIO); plStatus.textContent = ''; return; }
+    plStatus.textContent = 'تعذّر تشغيل هذا الملف.';
   });
 
   audio.addEventListener('timeupdate', function () {
@@ -1202,7 +1225,7 @@ var FULL = [
     if (/^#\/(t|v)\//.test(location.hash || '')) openFromHash();
   });
 
-  /* تسجيل عامل الخدمة: شرط المتصفح لتثبيت الموقع كتطبيق. لا يخزّن شيئًا. */
+  /* تسجيل عامل الخدمة: بيخزّن الصفحات والنص القرآني علشان الموقع يفتح من غير نت. */
   var swSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if ('serviceWorker' in navigator && swSecure) {
     window.addEventListener('load', function () {

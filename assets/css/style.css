@@ -748,3 +748,21 @@ body.has-video { overflow: hidden; }
 
 .year-note { margin: 0 0 16px; color: var(--accent); font-size: .9rem; }
 .year-note[hidden] { display: none; }
+
+/* ---------- رسالة قصيرة تحت ---------- */
+.toast {
+  position: fixed; inset-inline: 0; bottom: 92px; z-index: 70;
+  margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+  padding: 12px 20px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: .92rem; line-height: 1.7; text-align: center;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: translateY(0); }
+.toast[hidden] { display: none; }
+@media (max-width: 520px) {
+  .toast { bottom: 96px; font-size: .88rem; }
+}
