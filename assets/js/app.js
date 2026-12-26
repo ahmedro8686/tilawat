@@ -223,7 +223,6 @@
     { surah: 'ق', number: 50, kind: 'range', from: 1, to: 35, seconds: 562, file: 'audio/qaf-1-35.m4a' },
     { surah: 'الذاريات', number: 51, kind: 'range', from: 1, to: 37, seconds: 298, file: 'audio/rec-074.m4a' },
     { surah: 'الذاريات', number: 51, kind: 'verse', from: 46, seconds: 165, file: 'audio/s051-46.mp3' },
-    { surah: 'الطور', number: 52, kind: 'range', from: 1, to: 49, seconds: 512, file: 'audio/rec-031.m4a' },
     { surah: 'النجم', number: 53, kind: 'range', from: 1, to: 40, seconds: 378, file: 'audio/s053-1-40.mp3' },
     { surah: 'النجم', number: 53, kind: 'verse', from: 1, seconds: 376, file: 'audio/s053-1.mp3' },
     { surah: 'النجم', number: 53, kind: 'verse', from: 26, seconds: 196, file: 'audio/rec-064.m4a' },
