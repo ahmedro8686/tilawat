@@ -138,6 +138,7 @@
     indexBox.hidden = false;
     reader.hidden = true;
     loading.hidden = true;
+    document.body.classList.remove('mf-reading');
   }
 
   indexBox.addEventListener('click', function (event) {
@@ -210,6 +211,7 @@
     loading.hidden = true;
     indexBox.hidden = true;
     reader.hidden = false;
+    document.body.classList.add('mf-reading');
     applySize();
     if (jumpTo) {
       var el = document.getElementById('a' + jumpTo[0] + '-' + jumpTo[1]);
@@ -219,7 +221,8 @@
         return;
       }
     }
-    window.scrollTo({ top: 0 });
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () { window.scrollTo(0, 0); });
   }
 
   function route() {

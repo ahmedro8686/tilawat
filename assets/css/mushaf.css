@@ -196,8 +196,25 @@
 .mf-credit { margin: 26px 0 0; color: var(--muted); font-size: .74rem; text-align: center; }
 .mf-credit a { color: var(--muted); }
 
+/* وضع القراءة: الصفحة كلها للقراءة */
+body.mf-reading .mf-top,
+body.mf-reading .mf-bar,
+body.mf-reading .mf-cont { display: none; }
+body.mf-reading .mf-main { padding-top: 14px; }
+body.mf-reading .mf-credit { display: none; }
+body.mf-reading .mf-reader { min-height: calc(100vh - 130px); }
+
+.mf-reader-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.mf-size-inline { margin-inline-start: auto; }
+
 @media (max-width: 620px) {
   .mf-index { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   .mf-text { line-height: 2.15; }
-  .mf-reader-head { flex-wrap: wrap; }
+  .mf-size-inline .mf-size-btn { min-width: 38px; padding: 6px 8px; }
 }
