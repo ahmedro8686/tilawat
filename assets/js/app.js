@@ -378,6 +378,8 @@
   ];
 
   var ADHAN = [
+    { title: 'أذان', note: '', seconds: 236, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/adhan-2026-01.mp3' },
+    { title: 'أذان', note: '', seconds: 269, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/adhan-2026-02.mp3' },
     { title: 'أذان', note: '', seconds: 238, file: 'audio/adhan-isha.m4a' },
     { title: 'أذان', note: '', seconds: 240, file: 'audio/adhan-2.m4a' },
     { title: 'أذان', note: '', seconds: 315, file: 'audio/adhan-3.mp3' }
