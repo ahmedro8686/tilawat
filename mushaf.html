@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصحف — الشيخ عبد الحميد زايد</title>
+<meta name="description" content="القرآن الكريم كاملًا برواية حفص عن عاصم بالرسم العثماني، تصفح بالسور والأجزاء، مع حفظ موضع القراءة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="تلاوات الشيخ عبد الحميد زايد">
+<meta property="og:title" content="المصحف — الشيخ عبد الحميد زايد">
+<meta property="og:description" content="القرآن الكريم كاملًا بالرسم العثماني، تصفح بالسور والأجزاء.">
+<meta property="og:url" content="https://ahmedro8686.github.io/tilawat/mushaf.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#f4ecdd">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="تلاوات">
+<link rel="stylesheet" href="assets/css/style.css?v=63">
+<link rel="stylesheet" href="assets/css/mushaf.css?v=63">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="5.4" y="5.4" width="13.2" height="13.2" rx=".6"/>
+        <rect x="5.4" y="5.4" width="13.2" height="13.2" rx=".6" transform="rotate(45 12 12)"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">الشيخ عبد الحميد زايد</span>
+        <span class="brand-sub">تلاوات قرآنية</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="index.html#playlists-band">البلايستات</a>
+      <a href="index.html#library">التلاوات</a>
+      <a href="mushaf.html" aria-current="page">المصحف</a>
+      <a href="index.html#about">عن الموقع</a>
+    </nav>
+
+    <div class="theme" role="group" aria-label="المظهر">
+      <button type="button" class="theme-btn" data-theme-btn="paper" aria-pressed="true">ورقي</button>
+      <button type="button" class="theme-btn" data-theme-btn="olive" aria-pressed="false">زيتوني</button>
+      <button type="button" class="theme-btn" data-theme-btn="night" aria-pressed="false">ليلي</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap mf-main" id="top">
+
+  <div class="mf-top">
+    <h1 class="mf-h1">المصحف</h1>
+    <p class="mf-sub">القرآن الكريم كاملًا بالرسم العثماني، ١١٤ سورة و٦٢٣٦ آية.</p>
+  </div>
+
+  <div class="mf-bar">
+    <div class="mf-tabs" role="group" aria-label="طريقة التصفح">
+      <button type="button" class="mf-tab" data-mf-tab="surah" aria-pressed="true">السور</button>
+      <button type="button" class="mf-tab" data-mf-tab="juz" aria-pressed="false">الأجزاء</button>
+    </div>
+    <div class="mf-size" role="group" aria-label="حجم الخط">
+      <button type="button" class="mf-size-btn" data-mf-size="-1" aria-label="تصغير الخط">أ−</button>
+      <button type="button" class="mf-size-btn" data-mf-size="1" aria-label="تكبير الخط">أ+</button>
+    </div>
+  </div>
+
+  <p class="mf-cont" id="mf-cont" hidden>
+    <button type="button" class="mf-cont-btn" id="mf-cont-btn">متابعة القراءة <span id="mf-cont-where"></span></button>
+  </p>
+
+  <div class="mf-loading" id="mf-loading">جارٍ تحميل النص…</div>
+
+  <div class="mf-index" id="mf-index" hidden></div>
+
+  <article class="mf-reader" id="mf-reader" hidden>
+    <div class="mf-reader-head">
+      <button type="button" class="mf-back" id="mf-back">→ الفهرس</button>
+      <div class="mf-reader-title">
+        <h2 class="mf-title" id="mf-title"></h2>
+        <span class="mf-range" id="mf-range"></span>
+      </div>
+    </div>
+    <div class="mf-text" id="mf-text"></div>
+    <div class="mf-reader-foot">
+      <button type="button" class="mf-back" id="mf-back2">→ الفهرس</button>
+      <button type="button" class="mf-mark" id="mf-mark">حفظ الموضع</button>
+    </div>
+  </article>
+
+  <p class="mf-credit">
+    النص القرآني: Tanzil Quran Text (Uthmani 1.1)، رخصة
+    <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>،
+    <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>
+  </p>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg class="foot-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="5.4" y="5.4" width="13.2" height="13.2" rx=".6"/>
+        <rect x="5.4" y="5.4" width="13.2" height="13.2" rx=".6" transform="rotate(45 12 12)"/>
+      </svg>
+      <span>الشيخ عبد الحميد زايد</span>
+    </div>
+    <p class="foot-note">كل التلاوات للشيخ، والموقع يجمعها للاستماع والتحميل.</p>
+    <p class="foot-year">٢٠٢٦</p>
+  </div>
+</footer>
+
+<script src="assets/js/mushaf.js?v=63" defer></script>
+<script data-goatcounter="https://ahmedro8686.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
