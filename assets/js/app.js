@@ -141,7 +141,7 @@
     { surah: 'الفرقان', number: 25, kind: 'range', from: 45, to: 77, seconds: 503, file: 'audio/s025-45-77.mp3' },
     { surah: 'الفرقان', number: 25, kind: 'range', from: 71, to: 77, seconds: 95, file: 'audio/furqan-71-77.mp3' },
     { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, seconds: 314, file: 'audio/rec-002.m4a' },
-    { surah: 'الشعراء', number: 26, kind: 'range', from: 69, to: 104, seconds: 420, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/rec-a06.mp3' },
+    { surah: 'الشعراء', number: 26, kind: 'verse', from: 69, seconds: 420, file: 'https://github.com/ahmedro8686/tilawat/releases/download/audio/rec-a06.mp3' },
     { surah: 'الشعراء', number: 26, kind: 'range', from: 176, to: 227, seconds: 420, file: 'audio/s026-176-227.mp3' },
     { surah: 'النمل', number: 27, kind: 'verse', from: 45, seconds: 475, file: 'audio/rec-085.m4a' },
     { surah: 'النمل', number: 27, kind: 'range', from: 45, to: 64, seconds: 438, file: 'audio/s027-45-64.mp3' },
