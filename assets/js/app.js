@@ -371,6 +371,10 @@
     { surah: 'البقرة', number: 2, kind: 'range', from: 243, to: 252, year: 2025, seconds: 415, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g10.mp3' },
     { surah: 'آل عمران', number: 3, kind: 'range', from: 188, to: 200, year: 2025, seconds: 433, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g11.mp3' },
     { surah: 'الأعراف', number: 7, kind: 'range', from: 39, to: 43, year: 2025, seconds: 183, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g13.mp3' },
+
+    { surah: 'آل عمران', number: 3, kind: 'range', from: 23, to: 28, year: 2025, seconds: 247, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f02.mp3' },
+    { surah: 'النور', number: 24, kind: 'range', from: 34, to: 42, year: 2025, seconds: 285, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f22.mp3' },
+    { surah: 'الرحمن', number: 55, kind: 'range', from: 1, to: 45, year: 2025, seconds: 428, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f24.mp3' },
   ];
 
   var ADHAN = [
