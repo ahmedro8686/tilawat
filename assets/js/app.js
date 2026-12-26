@@ -241,7 +241,6 @@
     { surah: 'الحديد', number: 57, kind: 'verse', from: 16, seconds: 219, file: 'audio/rec-067.m4a' },
     { surah: 'الحديد', number: 57, kind: 'range', from: 18, to: 24, seconds: 285, file: 'audio/hadid-18-24.mp3' },
     { surah: 'الحديد', number: 57, kind: 'verse', from: 20, seconds: 161, file: 'audio/rec-073.m4a' },
-    { surah: 'الجمعة', number: 62, kind: 'range', from: 1, to: 11, seconds: 187, file: 'audio/rec-006.m4a' },
     { surah: 'التحريم', number: 66, kind: 'range', from: 6, to: 12, seconds: 231, file: 'audio/tahrim-6-12.mp3' },
     { surah: 'الحاقة', number: 69, kind: 'range', from: 1, to: 24, seconds: 196, file: 'audio/haqqah-b.mp3' },
     { surah: 'الحاقة', number: 69, kind: 'range', from: 19, to: 37, seconds: 212, file: 'audio/haqqah-19-37.mp3' },
