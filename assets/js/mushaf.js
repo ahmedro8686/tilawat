@@ -275,7 +275,6 @@
     pendingJump = [m.s, m.a];
     if (location.hash === '#/s/' + m.s) renderSurah(m.s, pendingJump);
     else location.hash = '#/s/' + m.s;
-    pendingJump = null;
   });
 
   document.getElementById('mf-mark').addEventListener('click', function () {
