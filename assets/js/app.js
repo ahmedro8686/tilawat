@@ -359,6 +359,18 @@
     { surah: 'الحاقة', number: 69, kind: 'range', from: 25, to: 52, year: 2025, seconds: 232, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f32.mp3' },
     { surah: 'الأعراف', number: 7, kind: 'range', from: 44, to: 58, year: 2025, seconds: 407, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f35.mp3' },
     { surah: 'الأعراف', number: 7, kind: 'range', from: 165, to: 206, year: 2025, seconds: 851, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-f38.mp3' },
+
+    { surah: 'الروم', number: 30, kind: 'range', from: 1, to: 19, year: 2025, seconds: 278, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g01.mp3' },
+    { surah: 'الشعراء', number: 26, kind: 'range', from: 87, to: 122, year: 2025, seconds: 134, note: 'الآيات ٨٧ إلى ١٢٢ · رواية رويس عن يعقوب', file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g02.mp3' },
+    { surah: 'الدخان', number: 44, kind: 'range', from: 1, to: 17, year: 2025, seconds: 194, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g03.mp3' },
+    { surah: 'ق', number: 50, kind: 'range', from: 31, to: 45, year: 2025, seconds: 190, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g04.mp3' },
+    { surah: 'الذاريات', number: 51, kind: 'range', from: 1, to: 19, year: 2025, seconds: 119, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g05.mp3' },
+    { surah: 'محمد', number: 47, kind: 'range', from: 1, to: 11, year: 2025, seconds: 192, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g06.mp3' },
+    { surah: 'محمد', number: 47, kind: 'range', from: 12, to: 18, year: 2025, seconds: 200, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g07.mp3' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 39, to: 50, year: 2025, seconds: 218, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g09.mp3' },
+    { surah: 'البقرة', number: 2, kind: 'range', from: 243, to: 252, year: 2025, seconds: 415, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g10.mp3' },
+    { surah: 'آل عمران', number: 3, kind: 'range', from: 188, to: 200, year: 2025, seconds: 433, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g11.mp3' },
+    { surah: 'الأعراف', number: 7, kind: 'range', from: 39, to: 43, year: 2025, seconds: 183, file: 'https://raw.githubusercontent.com/ahmedro8686/tilawat/media/rec-g13.mp3' },
   ];
 
   var ADHAN = [
@@ -550,8 +562,12 @@ var FULL = [
   var yearNote = document.getElementById('year-note');
 
   /* ملاحظة لكل سنة على حدة. لإضافة ملاحظة: اكتب السنة والنص. للحذف: امسح السطر. */
-  var YEAR_NOTES = {
-    2025: 'هيتم إضافة باقي تلاوات ٢٠٢٥ قريبًا'
+  var YEAR_NOTES = {};
+
+  /* سنوات بتظهر كبطاقة قبل ما تنزل تلاواتها، ولمن تفتحها تظهر الرسالة بدل قائمة فاضية.
+     أول ما تنزل تلاوة من السنة دي في TRACKS بتتحول لقائمة عادية لوحدها. */
+  var YEAR_SOON = {
+    2024: 'قريبًا إن شاء الله'
   };
 
   function yearOf(track) { return track.year || 2026; }
@@ -559,6 +575,7 @@ var FULL = [
   function yearCounts(tracks) {
     var map = {};
     tracks.forEach(function (t) { var y = yearOf(t); map[y] = (map[y] || 0) + 1; });
+    Object.keys(YEAR_SOON).forEach(function (y) { if (!map[y]) map[y] = 0; });
     return Object.keys(map).map(Number).sort(function (a, b) { return b - a; }).map(function (y) {
       return { year: y, count: map[y] };
     });
@@ -574,13 +591,14 @@ var FULL = [
     yearList.innerHTML = years.map(function (item) {
       return '<button type="button" class="year-card" data-year="' + item.year + '">' +
         '<span class="year-num">' + ar(item.year) + '</span>' +
-        '<span class="year-count">' + ar(item.count) + ' تلاوة</span></button>';
+        '<span class="year-count">' + (item.count ? ar(item.count) + ' تلاوة' : (YEAR_SOON[item.year] || 'قريبًا إن شاء الله')) + '</span></button>';
     }).join('');
     yearFilter.hidden = false;
     yearBar.hidden = true;
     yearNote.hidden = true;
     grid.hidden = true;
     searchBox.hidden = true;
+    soon.hidden = true;
     count.hidden = false;
     count.textContent = ar((picked.tracks || []).length) + ' ' + (picked.unit || 'تلاوة');
   }
@@ -600,10 +618,13 @@ var FULL = [
     var note = YEAR_NOTES[year] || '';
     yearNote.textContent = note;
     yearNote.hidden = !note;
-    grid.hidden = false;
-    searchBox.hidden = false;
-    count.hidden = false;
-    count.textContent = ar(tracks.length) + ' تلاوة';
+    var soonMsg = tracks.length ? '' : (YEAR_SOON[year] || '');
+    grid.hidden = !!soonMsg;
+    searchBox.hidden = !!soonMsg;
+    count.hidden = !!soonMsg;
+    count.textContent = soonMsg ? '' : ar(tracks.length) + ' تلاوة';
+    soon.hidden = !soonMsg;
+    soonText.textContent = soonMsg;
     empty.hidden = true;
     search.value = '';
     queue.length = 0;
