@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedro8686.github.io/tilawat/sitemap.xml
