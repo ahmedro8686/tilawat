@@ -387,17 +387,12 @@
   var offlineClose = document.getElementById('mf-offline-close');
   var OFFLINE_KEY = 'talawat-offline-note';
 
-  function installed() {
-    if (window.navigator.standalone === true) return true;
-    return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  }
-
   function noteDismissed() {
     try { return localStorage.getItem(OFFLINE_KEY) === '1'; } catch (e) { return false; }
   }
 
   if (offlineBox) {
-    if (!installed() && !noteDismissed()) offlineBox.hidden = false;
+    if (!noteDismissed()) offlineBox.hidden = false;
 
     if (offlineClose) {
       offlineClose.addEventListener('click', function () {
@@ -405,8 +400,6 @@
         try { localStorage.setItem(OFFLINE_KEY, '1'); } catch (e) { /* التخزين غير متاح */ }
       });
     }
-
-    window.addEventListener('appinstalled', function () { offlineBox.hidden = true; });
   }
 
   /* تسجيل عامل الخدمة هنا كمان: اللي بيفتح المصحف على طول يشتغل عنده أوفلاين. */
