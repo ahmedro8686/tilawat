@@ -235,6 +235,7 @@
 
   function route() {
     if (!isActive()) return;
+    if (!Q) return; /* النص لسه بيحمّل: أول ما يخلص loadData بينده route تاني */
     var h = location.hash.replace(/^#\/?/, '');
     var m = h.match(/^([sj])\/(\d+)$/);
     if (!m) {

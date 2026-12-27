@@ -1303,7 +1303,7 @@ var FULL = [
       mfShell.innerHTML = src ? src.innerHTML : '';
       window.MUSHAF_EMBED = true;
       var tag = document.createElement('script');
-      tag.src = 'assets/js/mushaf.js?v=96';
+      tag.src = 'assets/js/mushaf.js?v=97';
       tag.onload = function () {
         mfReady = true;
         mfBusy = false;
