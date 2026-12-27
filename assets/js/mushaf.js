@@ -382,12 +382,10 @@
     route();
   });
 
-  /* ---------- تنبيه الأوفلاين والتركيب ---------- */
+  /* ---------- تنبيه الأوفلاين ---------- */
   var offlineBox = document.getElementById('mf-offline');
-  var installBtn = document.getElementById('mf-offline-install');
   var offlineClose = document.getElementById('mf-offline-close');
   var OFFLINE_KEY = 'talawat-offline-note';
-  var deferredPrompt = null;
 
   function installed() {
     if (window.navigator.standalone === true) return true;
@@ -400,23 +398,6 @@
 
   if (offlineBox) {
     if (!installed() && !noteDismissed()) offlineBox.hidden = false;
-
-    window.addEventListener('beforeinstallprompt', function (event) {
-      event.preventDefault();
-      deferredPrompt = event;
-      if (installBtn && !installed()) installBtn.hidden = false;
-    });
-
-    if (installBtn) {
-      installBtn.addEventListener('click', function () {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        var choice = deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.hidden = true;
-        if (choice && choice.then) choice.then(function () { /* لا يهم */ });
-      });
-    }
 
     if (offlineClose) {
       offlineClose.addEventListener('click', function () {
