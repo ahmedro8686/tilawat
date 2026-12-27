@@ -382,6 +382,52 @@
     route();
   });
 
+  /* ---------- تنبيه الأوفلاين والتركيب ---------- */
+  var offlineBox = document.getElementById('mf-offline');
+  var installBtn = document.getElementById('mf-offline-install');
+  var offlineClose = document.getElementById('mf-offline-close');
+  var OFFLINE_KEY = 'talawat-offline-note';
+  var deferredPrompt = null;
+
+  function installed() {
+    if (window.navigator.standalone === true) return true;
+    return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  }
+
+  function noteDismissed() {
+    try { return localStorage.getItem(OFFLINE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  if (offlineBox) {
+    if (!installed() && !noteDismissed()) offlineBox.hidden = false;
+
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      if (installBtn && !installed()) installBtn.hidden = false;
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        var choice = deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.hidden = true;
+        if (choice && choice.then) choice.then(function () { /* لا يهم */ });
+      });
+    }
+
+    if (offlineClose) {
+      offlineClose.addEventListener('click', function () {
+        offlineBox.hidden = true;
+        try { localStorage.setItem(OFFLINE_KEY, '1'); } catch (e) { /* التخزين غير متاح */ }
+      });
+    }
+
+    window.addEventListener('appinstalled', function () { offlineBox.hidden = true; });
+  }
+
   /* تسجيل عامل الخدمة هنا كمان: اللي بيفتح المصحف على طول يشتغل عنده أوفلاين. */
   var swOk = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if ('serviceWorker' in navigator && swOk) {

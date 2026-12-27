@@ -202,7 +202,8 @@
 /* وضع القراءة: الصفحة كلها للقراءة */
 body.mf-reading .mf-top,
 body.mf-reading .mf-bar,
-body.mf-reading .mf-cont { display: none; }
+body.mf-reading .mf-cont,
+body.mf-reading .mf-offline { display: none; }
 body.mf-reading .mf-main { padding-top: 14px; }
 body.mf-reading .mf-credit { display: none; }
 body.mf-reading .mf-reader { min-height: calc(100vh - 130px); }
@@ -277,3 +278,43 @@ body.mf-reading .mf-reader { min-height: calc(100vh - 130px); }
   .mf-auto-btn { width: 36px; height: 36px; }
   .mf-auto-play { width: 42px; height: 42px; }
 }
+
+/* ---------- تنبيه الأوفلاين ---------- */
+.mf-offline {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 10px 12px 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.mf-offline-copy { display: flex; align-items: center; gap: 9px; flex: 1 1 210px; min-width: 0; }
+.mf-offline-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+.mf-offline-ico circle { fill: var(--accent); stroke: none; }
+.mf-offline-text { margin: 0; font-size: .82rem; line-height: 1.6; color: var(--muted); }
+.mf-offline-actions { display: flex; align-items: center; gap: 6px; }
+.mf-offline-btn {
+  font: inherit;
+  font-size: .8rem;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  background: var(--accent-soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.mf-offline-btn:hover { border-color: var(--accent); }
+.mf-offline-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: transparent; color: var(--muted);
+}
+.mf-offline-close:hover { background: var(--bg-alt); color: var(--ink); }
+.mf-offline-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+

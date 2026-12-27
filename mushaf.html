@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="تلاوات">
 <link rel="stylesheet" href="assets/css/style.css?v=81">
-<link rel="stylesheet" href="assets/css/mushaf.css?v=70">
+<link rel="stylesheet" href="assets/css/mushaf.css?v=93">
 </head>
 <body>
 
@@ -55,6 +55,23 @@
     <h1 class="mf-h1">المصحف</h1>
     <p class="mf-sub">القرآن الكريم كاملًا بالرسم العثماني، ١١٤ سورة و٦٢٣٦ آية.</p>
   </div>
+
+  <aside class="mf-offline" id="mf-offline" hidden>
+    <div class="mf-offline-copy">
+      <svg class="mf-offline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 4.2c-3.2 0-6.1 1.2-8.3 3.2"/><path d="M12 8.1c-2.2 0-4.2.8-5.7 2.2"/>
+        <path d="M12 12c-1.2 0-2.3.4-3.1 1.2"/><circle cx="12" cy="17.4" r="1.3"/>
+        <path d="M3.6 3.4l16.8 16.8"/>
+      </svg>
+      <p class="mf-offline-text">يفتح من غير إنترنت بعد أول مرة والنت شغال.</p>
+    </div>
+    <div class="mf-offline-actions">
+      <button type="button" class="mf-offline-btn" id="mf-offline-install" hidden>ثبّت المصحف على الشاشة</button>
+      <button type="button" class="mf-offline-close" id="mf-offline-close" aria-label="إغلاق التنبيه">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </aside>
 
   <div class="mf-bar">
     <div class="mf-tabs" role="group" aria-label="طريقة التصفح">
@@ -128,7 +145,7 @@
   </div>
 </footer>
 
-<script src="assets/js/mushaf.js?v=81" defer></script>
+<script src="assets/js/mushaf.js?v=93" defer></script>
 <script data-goatcounter="https://ahmedro8686.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
