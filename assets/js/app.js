@@ -888,7 +888,9 @@ var FULL = [
       });
     }
 
-    try { history.replaceState(null, '', '#/t/' + encodeURIComponent(slugOf(track))); } catch (error) { /* لا يهم */ }
+    if (!isMushafRoute(location.hash)) {
+      try { history.replaceState(null, '', '#/t/' + encodeURIComponent(slugOf(track))); } catch (error) { /* لا يهم */ }
+    }
 
     audio.src = track.file;
     var started = audio.play();
@@ -1178,11 +1180,37 @@ var FULL = [
   browseLinks.forEach(function (link) {
     link.addEventListener('click', function (event) {
       event.preventDefault();
+      /* لو الزائر جوه المصحف، الرجوع للتلاوات بيقفل العرض من غير إعادة تحميل،
+         فالصوت بيكمل. */
+      hideMushaf();
+      if (isMushafRoute(location.hash)) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* لا يهم */ }
+      }
       setPlaylist('rawae');
     });
   });
 
-  heroPlay.addEventListener('click', function () { setPlaylist('rawae', { noScroll: true }); openYear(newestYear(), { noScroll: true }); play(0); });
+  /* «ابدأ الاستماع» بيشغّل التسجيل المفضّل: الشعراء ٦٩–١٠٤ (٢٠٢٥). */
+  var FAV_FILE = 'rec-a06.mp3';
+  function playFavourite() {
+    var fav = null;
+    for (var i = 0; i < TRACKS.length; i++) {
+      if (TRACKS[i].file && TRACKS[i].file.indexOf(FAV_FILE) !== -1) { fav = TRACKS[i]; break; }
+    }
+    if (!fav) return false;
+    setPlaylist('rawae', { noScroll: true });
+    openYear(yearOf(fav), { noScroll: true });
+    var at = active.tracks.indexOf(fav);
+    if (at < 0) at = 0;
+    play(at);
+    return true;
+  }
+  heroPlay.addEventListener('click', function () {
+    if (playFavourite()) return;
+    setPlaylist('rawae', { noScroll: true });
+    openYear(newestYear(), { noScroll: true });
+    play(0);
+  });
 
   /* عدد كل بلايست على بطاقته، حتى قبل ما الزائر يختار. */
   PLAYLISTS.forEach(function (item) {
@@ -1228,6 +1256,81 @@ var FULL = [
   window.addEventListener('hashchange', function () {
     if (/^#\/(t|v)\//.test(location.hash || '')) openFromHash();
   });
+
+  /* ---------- المصحف جوه نفس الصفحة ----------
+     الصفحة ما بتعملش إعادة تحميل لما الزائر يفتح المصحف، فالمشغّل بيفضل شغال
+     والصوت ما يقفش. الروابط: #/mushaf للمصحف، #/s/<سورة> و#/j/<جزء> جواه. */
+  var mfShell = document.getElementById('mushaf-shell');
+  var mfMain = document.getElementById('top');
+  var mfReady = false;
+  var mfBusy = false;
+
+  function isMushafRoute(h) {
+    h = h || '';
+    return h === '#/mushaf' || /^#\/(s|j)\/\d+$/.test(h);
+  }
+
+  function showMushaf() {
+    if (!mfShell) return;
+    if (mfMain) mfMain.hidden = true;
+    mfShell.hidden = false;
+    window.MUSHAF_ACTIVE = true;
+  }
+
+  function hideMushaf() {
+    if (!mfShell || mfShell.hidden) return;
+    mfShell.hidden = true;
+    if (mfMain) mfMain.hidden = false;
+    window.MUSHAF_ACTIVE = false;
+    document.body.classList.remove('mf-reading');
+  }
+
+  function openMushaf() {
+    if (!mfShell) return;
+    if (mfReady) {
+      showMushaf();
+      if (window.MushafAPI) window.MushafAPI.route();
+      return;
+    }
+    if (mfBusy) return;
+    mfBusy = true;
+    showMushaf();
+    fetch('mushaf.html').then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var src = doc.querySelector('.mf-main');
+      mfShell.innerHTML = src ? src.innerHTML : '';
+      window.MUSHAF_EMBED = true;
+      var tag = document.createElement('script');
+      tag.src = 'assets/js/mushaf.js?v=96';
+      tag.onload = function () {
+        mfReady = true;
+        mfBusy = false;
+        if (window.MushafAPI) window.MushafAPI.route();
+      };
+      tag.onerror = function () { mfBusy = false; location.href = 'mushaf.html'; };
+      document.body.appendChild(tag);
+    }).catch(function () {
+      mfBusy = false;
+      location.href = 'mushaf.html';
+    });
+  }
+
+  /* رابط المصحف في القائمة بيفتح العرض بدل ما يحمّل صفحة تانية. */
+  Array.prototype.slice.call(document.querySelectorAll('a[href="mushaf.html"]')).forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+      ev.preventDefault();
+      if (isMushafRoute(location.hash)) openMushaf();
+      else location.hash = '#/mushaf';
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    if (isMushafRoute(location.hash)) openMushaf();
+    else hideMushaf();
+  });
+
+  if (isMushafRoute(location.hash)) openMushaf();
 
   /* تسجيل عامل الخدمة: بيخزّن الصفحات والنص القرآني علشان الموقع يفتح من غير نت. */
   var swSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';

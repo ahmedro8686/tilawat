@@ -2,6 +2,11 @@
 (function () {
   'use strict';
 
+  /* الوضع المدمج: نفس الملف بيشتغل كمان جوه صفحة التلاوات (window.MUSHAF_EMBED)،
+     علشان الصوت يفضل شغال والزائر يتنقل بين المصحف والتلاوات من غير إعادة تحميل. */
+  var EMBED = !!window.MUSHAF_EMBED;
+  function isActive() { return !EMBED || !!window.MUSHAF_ACTIVE; }
+
   var DATA_URL = 'assets/js/quran-data.js';
   var SIZE_KEY = 'talawat-mushaf-size';
   var MARK_KEY = 'talawat-mushaf-mark';
@@ -154,7 +159,7 @@
     t.addEventListener('click', function () {
       mode = t.getAttribute('data-mf-tab');
       tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
-      location.hash = '';
+      if (!EMBED) location.hash = '';
       renderIndex();
     });
   });
@@ -229,6 +234,7 @@
   }
 
   function route() {
+    if (!isActive()) return;
     var h = location.hash.replace(/^#\/?/, '');
     var m = h.match(/^([sj])\/(\d+)$/);
     if (!m) {
@@ -246,8 +252,15 @@
   var pendingJump = null;
 
   window.addEventListener('hashchange', route);
+  /* البوابة اللي صفحة التلاوات بتنادي عليها بعد ما تحمّل المصحف. */
+  window.MushafAPI = { route: route, renderIndex: renderIndex };
 
   function goIndex() {
+    if (EMBED) {
+      if (location.hash && location.hash !== '#/mushaf') location.hash = '#/mushaf';
+      else renderIndex();
+      return;
+    }
     location.hash = '';
     if (!location.hash) renderIndex();
   }
@@ -404,7 +417,7 @@
 
   /* تسجيل عامل الخدمة هنا كمان: اللي بيفتح المصحف على طول يشتغل عنده أوفلاين. */
   var swOk = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-  if ('serviceWorker' in navigator && swOk) {
+  if (!EMBED && 'serviceWorker' in navigator && swOk) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* لا يهم */ });
     });
