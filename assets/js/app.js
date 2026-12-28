@@ -5,6 +5,23 @@
 
   var RECITER = 'الشيخ عبد الحميد زايد';
 
+
+  /* جذر الموقع: صفحات التلاوة في مجلد فرعي، فالمسارات النسبية
+
+     للملفات الصوتية والصور بتحتاج بادئة '../'. */
+
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+
+  function mediaUrl(path) {
+
+    if (!path) return path;
+
+    if (/^[a-z]+:\/\//i.test(path) || path.charAt(0) === '/') return path;
+
+    return ROOT + path;
+
+  }
+
   // مرتّبة بترتيب المصحف. لكل تلاوة: اسم السورة، ورقمها، ونطاق الآيات، ومدتها بالثواني، وملفها.
   var TRACKS = [
     { surah: 'البقرة', number: 2, kind: 'range', from: 124, to: 138, year: 2026, seconds: 395, file: 'audio/s002-124-138.mp3' },
@@ -441,7 +458,7 @@
     return (track.file.split('/').pop() || '').replace(/\.[^.]+$/, '');
   }
   function shareUrl(track) {
-    return SHARE_BASE + (track.video ? '#/v/' : '#/t/') + encodeURIComponent(slugOf(track));
+    return SHARE_BASE + (track.video ? 'v/' : 't/') + encodeURIComponent(slugOf(track)) + '.html';
   }
   function shareTitle(track) {
     var note = noteOf(track);
@@ -678,7 +695,7 @@ var FULL = [
     if (track.video) {
       var thumb = document.createElement('img');
       thumb.className = 'card-thumb';
-      thumb.src = track.poster;
+      thumb.src = mediaUrl(track.poster);
       thumb.alt = '';
       thumb.loading = 'lazy';
       thumb.width = 480; thumb.height = 848;
@@ -726,7 +743,7 @@ var FULL = [
 
     var dl = document.createElement('a');
     dl.className = 'card-dl';
-    dl.href = track.file;
+    dl.href = mediaUrl(track.file);
     dl.setAttribute('download', fileName(track));
     dl.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v9m0 0 3.5-3.5M12 13 8.5 9.5M5 17.5h14"/></svg>' +
@@ -875,7 +892,7 @@ var FULL = [
     document.body.classList.add('has-player');
     plTitle.textContent = titleOf(track);
     plRange.textContent = noteOf(track);
-    plDl.href = track.file;
+    plDl.href = mediaUrl(track.file);
     plDl.setAttribute('download', fileName(track));
     plDur.textContent = clock(track.seconds);
     plCur.textContent = '٠:٠٠';
@@ -891,15 +908,80 @@ var FULL = [
     }
 
     if (!isMushafRoute(location.hash)) {
-      try { history.replaceState(null, '', '#/t/' + encodeURIComponent(slugOf(track))); } catch (error) { /* لا يهم */ }
+      try {
+        if (document.body.hasAttribute('data-rec')) {
+          history.replaceState(null, '', ROOT + 't/' + encodeURIComponent(slugOf(track)) + '.html');
+        } else {
+          history.replaceState(null, '', '#/t/' + encodeURIComponent(slugOf(track)));
+        }
+      } catch (error) { /* لا يهم */ }
     }
 
-    audio.src = track.file;
+    audio.src = mediaUrl(track.file);
     var started = audio.play();
     if (started && typeof started.catch === 'function') {
       started.catch(function () { plStatus.textContent = 'تعذّر بدء التشغيل، جرّب مرة أخرى.'; });
     }
     paint();
+  }
+
+  /* تحميل تلاوة في المشغّل من غير تشغيل تلقائي ولا تغيير للرابط.
+     بتُستخدم في صفحات التلاوة المستقلة (t/<slug>.html). */
+  function loadQuiet(index) {
+    var track = (active.tracks || [])[index];
+    if (!track) return;
+    current = index;
+    plStatus.textContent = 'اضغط تشغيل للاستماع.';
+    player.hidden = false;
+    document.body.classList.add('has-player');
+    plTitle.textContent = titleOf(track);
+    plRange.textContent = noteOf(track);
+    plDl.href = mediaUrl(track.file);
+    plDl.setAttribute('download', fileName(track));
+    plDur.textContent = clock(track.seconds);
+    plCur.textContent = '٠:٠٠';
+    plSeek.value = 0;
+    plSeek.style.setProperty('--fill', '0%');
+    if ('mediaSession' in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: titleOf(track),
+        artist: RECITER,
+        album: noteOf(track)
+      });
+    }
+    audio.src = mediaUrl(track.file);
+    audio.preload = 'metadata';
+    paint();
+  }
+
+  /* صفحات التلاوة المستقلة: كل تلاوة لها ملف HTML حقيقي، والصفحة بتفتح
+     على تلاوتها جاهزة للاستماع، من غير تشغيل تلقائي ومن غير ما نلمس الهاش. */
+  function openStandalone() {
+    var slug = document.body.getAttribute('data-rec');
+    if (!slug) return false;
+    var isVideo = document.body.getAttribute('data-rec-kind') === 'v';
+    for (var p = 0; p < PLAYLISTS.length; p++) {
+      var list = PLAYLISTS[p].tracks || [];
+      for (var i = 0; i < list.length; i++) {
+        if (slugOf(list[i]) !== slug) continue;
+        if (!!list[i].video !== isVideo) continue;
+        setPlaylist(PLAYLISTS[p].id, { noScroll: true });
+        if (!isVideo && PLAYLISTS[p].id === 'rawae') {
+          openYear(yearOf(list[i]), { noScroll: true });
+          var moved = active.tracks.indexOf(list[i]);
+          if (moved >= 0) i = moved;
+        }
+        if (!isVideo) loadQuiet(i);
+        var target = cards[i] && cards[i].el;
+        if (target && target.scrollIntoView) {
+          requestAnimationFrame(function () {
+            target.scrollIntoView({ block: 'center', behavior: 'instant' });
+          });
+        }
+        return true;
+      }
+    }
+    return false;
   }
 
   function toggle() {
@@ -1007,12 +1089,18 @@ var FULL = [
     if (!connected()) { showToast(OFFLINE_VIDEO); return; }
     vTitle.textContent = titleOf(track);
     vRange.textContent = noteOf(track);
-    video.poster = track.poster || '';
-    video.src = track.file;
+    video.poster = mediaUrl(track.poster || '');
+    video.src = mediaUrl(track.file);
     fillShare(vShare, track);
     vmodal.hidden = false;
     document.body.classList.add('has-video');
-    try { history.replaceState(null, '', '#/v/' + encodeURIComponent(slugOf(track))); } catch (error) { /* لا يهم */ }
+    try {
+      if (document.body.hasAttribute('data-rec')) {
+        history.replaceState(null, '', ROOT + 'v/' + encodeURIComponent(slugOf(track)) + '.html');
+      } else {
+        history.replaceState(null, '', '#/v/' + encodeURIComponent(slugOf(track)));
+      }
+    } catch (error) { /* لا يهم */ }
   }
 
   function closeVideo() {
@@ -1318,7 +1406,7 @@ var FULL = [
   }
 
   /* رابط المصحف في القائمة بيفتح العرض بدل ما يحمّل صفحة تانية. */
-  Array.prototype.slice.call(document.querySelectorAll('a[href="mushaf.html"]')).forEach(function (a) {
+  Array.prototype.slice.call(document.querySelectorAll('a[href="mushaf.html"], a[href$="/mushaf.html"]')).forEach(function (a) {
     a.addEventListener('click', function (ev) {
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
       ev.preventDefault();
@@ -1338,11 +1426,12 @@ var FULL = [
   var swSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if ('serviceWorker' in navigator && swSecure) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* لا يهم */ });
+      navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT || './' }).catch(function () { /* لا يهم */ });
     });
   }
 
   /* الصفحة تبدأ فاضية: مفيش تلاوات غير لما الزائر يختار بلايست. */
   paint();
   openFromHash();
+  openStandalone();
 })();
