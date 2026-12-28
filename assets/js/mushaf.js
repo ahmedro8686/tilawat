@@ -7,7 +7,9 @@
   var EMBED = !!window.MUSHAF_EMBED;
   function isActive() { return !EMBED || !!window.MUSHAF_ACTIVE; }
 
-  var DATA_URL = 'assets/js/quran-data.js';
+  /* الصفحة يتيمه ممكن تكون في مجلد فرعي (t/ أو v/)، فالمسار بياخد الجذر من الصفحة. */
+  var MF_ROOT = document.documentElement.getAttribute('data-root') || '';
+  var DATA_URL = MF_ROOT + 'assets/js/quran-data.js';
   var SIZE_KEY = 'talawat-mushaf-size';
   var MARK_KEY = 'talawat-mushaf-mark';
   var THEME_KEY = 'talawat-theme';
@@ -420,7 +422,7 @@
   var swOk = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!EMBED && 'serviceWorker' in navigator && swOk) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* لا يهم */ });
+      navigator.serviceWorker.register(MF_ROOT + 'sw.js', { scope: MF_ROOT || './' }).catch(function () { /* لا يهم */ });
     });
   }
 })();

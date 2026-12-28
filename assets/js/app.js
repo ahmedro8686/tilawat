@@ -1385,23 +1385,23 @@ var FULL = [
     if (mfBusy) return;
     mfBusy = true;
     showMushaf();
-    fetch('mushaf.html').then(function (r) { return r.text(); }).then(function (html) {
+    fetch(ROOT + 'mushaf.html').then(function (r) { return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var src = doc.querySelector('.mf-main');
       mfShell.innerHTML = src ? src.innerHTML : '';
       window.MUSHAF_EMBED = true;
       var tag = document.createElement('script');
-      tag.src = 'assets/js/mushaf.js?v=97';
+      tag.src = ROOT + 'assets/js/mushaf.js?v=98';
       tag.onload = function () {
         mfReady = true;
         mfBusy = false;
         if (window.MushafAPI) window.MushafAPI.route();
       };
-      tag.onerror = function () { mfBusy = false; location.href = 'mushaf.html'; };
+      tag.onerror = function () { mfBusy = false; location.href = ROOT + 'mushaf.html'; };
       document.body.appendChild(tag);
     }).catch(function () {
       mfBusy = false;
-      location.href = 'mushaf.html';
+      location.href = ROOT + 'mushaf.html';
     });
   }
 
