@@ -1375,8 +1375,27 @@ var FULL = [
     document.body.classList.remove('mf-reading');
   }
 
+  /* المصحف بيفتح جوّه الصفحة مش تحميل صفحة، فمفيش عدّاد بيحسبه.
+     بنبعت عدد واحد على مسار mushaf.html، مرة واحدة في كل تحميل،
+     بـsendBeacon: مفيش تنقّل ومفيش إعادة تحميل والصوت ما بيقفش. */
+  var countedMushaf = false;
+  function countMushafView() {
+    if (countedMushaf) return;
+    countedMushaf = true;
+    var send = function () {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: '/tilawat/mushaf.html',
+          title: 'المصحف كاملًا — تلاوات الشيخ عبد الحميد زايد'
+        });
+      }
+    };
+    if (window.goatcounter) send(); else setTimeout(send, 2000);
+  }
+
   function openMushaf() {
     if (!mfShell) return;
+    countMushafView();
     if (mfReady) {
       showMushaf();
       if (window.MushafAPI) window.MushafAPI.route();
